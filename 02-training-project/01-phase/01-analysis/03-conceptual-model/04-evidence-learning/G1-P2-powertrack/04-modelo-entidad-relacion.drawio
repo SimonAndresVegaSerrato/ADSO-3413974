@@ -1,0 +1,77 @@
+<mxfile host="Electron" modified="2026-11-28T09:50:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="mer_powertrack_v1" name="Modelo Entidad Relacion PowerTrack V1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Header -->
+        <mxCell id="title" value="PowerTrack V1 — Modelo Entidad-Relación (MER - Notación Crow's Foot)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="670" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- Entity: USUARIOS -->
+        <mxCell id="ent_usuarios" value="USUARIOS&#xa;--&#xa;+ id_usuario : INT [PK]&#xa;+ nombre : VARCHAR(100)&#xa;+ email : VARCHAR(100) [UK]&#xa;+ password_hash : VARCHAR(255)&#xa;+ rol : ENUM('socio','entrenador','admin')&#xa;+ fecha_registro : DATETIME&#xa;+ activo : BOOLEAN" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e0f2fe;strokeColor=#0284c7;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="450" y="80" width="260" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Entity: SOCIOS -->
+        <mxCell id="ent_socios" value="SOCIOS&#xa;--&#xa;+ id_socio : INT [PK]&#xa;+ id_usuario : INT [FK]&#xa;+ telefono : VARCHAR(20)&#xa;+ direccion : VARCHAR(150)&#xa;+ foto_perfil : VARCHAR(255)&#xa;+ id_plan_actual : INT [FK]&#xa;+ fecha_fin_membresia : DATE&#xa;+ estado_membresia : ENUM" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ccfbf1;strokeColor=#0d9488;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="240" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- Entity: ENTRENADORES -->
+        <mxCell id="ent_entrenadores" value="ENTRENADORES&#xa;--&#xa;+ id_entrenador : INT [PK]&#xa;+ id_usuario : INT [FK]&#xa;+ especialidad : VARCHAR(100)&#xa;+ experiencia_anios : INT&#xa;+ certificaciones : TEXT&#xa;+ biografia : TEXT&#xa;+ disponible : BOOLEAN" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ccfbf1;strokeColor=#0d9488;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="320" width="240" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Entity: PLANES -->
+        <mxCell id="ent_planes" value="PLANES&#xa;--&#xa;+ id_plan : INT [PK]&#xa;+ nombre : VARCHAR(50) [UK]&#xa;+ precio : DECIMAL(10,2)&#xa;+ duracion_dias : INT&#xa;+ incluye_coach : BOOLEAN&#xa;+ beneficios : TEXT&#xa;+ activo : BOOLEAN" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fef3c7;strokeColor=#d97706;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="580" width="240" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Entity: ASIGNACIONES_ENTRENADOR -->
+        <mxCell id="ent_asignaciones" value="ASIGNACIONES_ENTRENADOR&#xa;--&#xa;+ id_asignacion : INT [PK]&#xa;+ id_socio : INT [FK]&#xa;+ id_entrenador : INT [FK]&#xa;+ fecha_asignacion : DATETIME&#xa;+ fecha_finalizacion : DATETIME&#xa;+ estado : ENUM('activa','finalizada')&#xa;+ observaciones : VARCHAR(255)" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fed7aa;strokeColor=#ea580c;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="450" y="330" width="260" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Entity: HISTORIAS_EXITO (Entidad Débil) -->
+        <mxCell id="ent_historias" value="HISTORIAS_EXITO [Débil]&#xa;--&#xa;+ id_historia : INT [PK]&#xa;+ id_socio : INT [FK]&#xa;+ titulo : VARCHAR(120)&#xa;+ descripcion : TEXT&#xa;+ peso_inicial : DECIMAL(5,2)&#xa;+ peso_actual : DECIMAL(5,2)&#xa;+ foto_antes : VARCHAR(255)&#xa;+ foto_despues : VARCHAR(255)&#xa;+ visible_publico : BOOLEAN&#xa;+ fecha_creacion : DATETIME" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f3e8ff;strokeColor=#9333ea;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="450" y="570" width="260" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- Relaciones -->
+        <!-- USUARIOS -> SOCIOS -->
+        <mxCell id="rel_u_s" value="es_un (1 : 0..1)" style="endArrow=ERzeroToOne;endFill=0;startArrow=ERone;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_usuarios" target="ent_socios">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- USUARIOS -> ENTRENADORES -->
+        <mxCell id="rel_u_e" value="es_un (1 : 0..1)" style="endArrow=ERzeroToOne;endFill=0;startArrow=ERone;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_usuarios" target="ent_entrenadores">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- SOCIOS -> PLANES -->
+        <mxCell id="rel_s_p" value="contrata (0..* : 1)" style="endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#d97706;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_socios" target="ent_planes">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- SOCIOS -> ASIGNACIONES -->
+        <mxCell id="rel_s_a" value="origina (1 : 0..*)" style="endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_socios" target="ent_asignaciones">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ENTRENADORES -> ASIGNACIONES -->
+        <mxCell id="rel_e_a" value="atiende (1 : 0..*)" style="endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_entrenadores" target="ent_asignaciones">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- SOCIOS -> HISTORIAS_EXITO -->
+        <mxCell id="rel_s_h" value="documenta (1 : 0..*) [existencial]" style="endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#9333ea;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_socios" target="ent_historias">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

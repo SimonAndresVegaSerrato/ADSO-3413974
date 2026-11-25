@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 820" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .box-u { fill: #1e293b; stroke: #0284c7; stroke-width: 2; rx: 6; }
+      .box-s { fill: #1e293b; stroke: #0d9488; stroke-width: 2; rx: 6; }
+      .box-p { fill: #1e293b; stroke: #d97706; stroke-width: 2; rx: 6; }
+      .box-a { fill: #1e293b; stroke: #ea580c; stroke-width: 2; rx: 6; }
+      .box-h { fill: #1e293b; stroke: #a855f7; stroke-width: 2; rx: 6; }
+      .head-u { fill: #0369a1; }
+      .head-s { fill: #0f766e; }
+      .head-p { fill: #b45309; }
+      .head-a { fill: #c2410c; }
+      .head-h { fill: #7e22ce; }
+      .title-text { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: bold; text-anchor: middle; }
+      .attr-pk { fill: #facc15; font-family: 'Consolas', monospace; font-size: 12px; font-weight: bold; }
+      .attr-fk { fill: #38bdf8; font-family: 'Consolas', monospace; font-size: 12px; }
+      .attr-reg { fill: #cbd5e1; font-family: 'Consolas', monospace; font-size: 12px; }
+      .card-text { fill: #38bdf8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: bold; }
+      .rel-label { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-style: italic; }
+      .line-u { stroke: #0284c7; stroke-width: 2; }
+      .line-a { stroke: #ea580c; stroke-width: 2; }
+      .line-p { stroke: #d97706; stroke-width: 2; }
+      .line-h { stroke: #a855f7; stroke-width: 2; }
+      .main-title { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: bold; }
+      .sub-title { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect width="1150" height="820" class="bg"/>
+
+  <!-- Titles -->
+  <text x="40" y="40" class="main-title">PowerTrack V1 — Modelo Entidad-Relación (Pata de Gallo)</text>
+  <text x="40" y="65" class="sub-title">6 Entidades · Resolución N:M con Entidad Asociativa · Entidad Débil Existencial</text>
+
+  <!-- Entidad USUARIOS -->
+  <g transform="translate(440, 90)">
+    <rect width="270" height="175" class="box-u"/>
+    <rect width="270" height="28" class="head-u" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-u"/>
+    <text x="135" y="19" class="title-text">USUARIOS</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_usuario : INT</text>
+    <text x="12" y="68" class="attr-reg">    nombre : VARCHAR(100)</text>
+    <text x="12" y="88" class="attr-reg">UK  email : VARCHAR(100)</text>
+    <text x="12" y="108" class="attr-reg">    password_hash : VARCHAR(255)</text>
+    <text x="12" y="128" class="attr-reg">    rol : ENUM(socio,coach,admin)</text>
+    <text x="12" y="148" class="attr-reg">    fecha_registro : DATETIME</text>
+    <text x="12" y="168" class="attr-reg">    activo : BOOLEAN</text>
+  </g>
+
+  <!-- Entidad SOCIOS -->
+  <g transform="translate(50, 320)">
+    <rect width="270" height="195" class="box-s"/>
+    <rect width="270" height="28" class="head-s" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-s"/>
+    <text x="135" y="19" class="title-text">SOCIOS</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_socio : INT</text>
+    <text x="12" y="68" class="attr-fk">FK  id_usuario : INT (1:1)</text>
+    <text x="12" y="88" class="attr-reg">    telefono : VARCHAR(20)</text>
+    <text x="12" y="108" class="attr-reg">    direccion : VARCHAR(150)</text>
+    <text x="12" y="128" class="attr-reg">    foto_perfil : VARCHAR(255)</text>
+    <text x="12" y="148" class="attr-fk">FK  id_plan_actual : INT</text>
+    <text x="12" y="168" class="attr-reg">    fecha_fin_membresia : DATE</text>
+    <text x="12" y="188" class="attr-reg">    estado_membresia : ENUM</text>
+  </g>
+
+  <!-- Entidad ENTRENADORES -->
+  <g transform="translate(830, 320)">
+    <rect width="270" height="195" class="box-s"/>
+    <rect width="270" height="28" class="head-s" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-s"/>
+    <text x="135" y="19" class="title-text">ENTRENADORES</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_entrenador : INT</text>
+    <text x="12" y="68" class="attr-fk">FK  id_usuario : INT (1:1)</text>
+    <text x="12" y="88" class="attr-reg">    especialidad : VARCHAR(100)</text>
+    <text x="12" y="108" class="attr-reg">    experiencia_anios : INT</text>
+    <text x="12" y="128" class="attr-reg">    certificaciones : TEXT</text>
+    <text x="12" y="148" class="attr-reg">    biografia : TEXT</text>
+    <text x="12" y="168" class="attr-reg">    disponible : BOOLEAN</text>
+  </g>
+
+  <!-- Entidad PLANES -->
+  <g transform="translate(50, 580)">
+    <rect width="270" height="175" class="box-p"/>
+    <rect width="270" height="28" class="head-p" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-p"/>
+    <text x="135" y="19" class="title-text">PLANES</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#d97706" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_plan : INT</text>
+    <text x="12" y="68" class="attr-reg">UK  nombre : VARCHAR(50)</text>
+    <text x="12" y="88" class="attr-reg">    precio : DECIMAL(10,2)</text>
+    <text x="12" y="108" class="attr-reg">    duracion_dias : INT</text>
+    <text x="12" y="128" class="attr-reg">    incluye_coach : BOOLEAN</text>
+    <text x="12" y="148" class="attr-reg">    beneficios : TEXT</text>
+    <text x="12" y="168" class="attr-reg">    activo : BOOLEAN</text>
+  </g>
+
+  <!-- Entidad Asociativa ASIGNACIONES_ENTRENADOR -->
+  <g transform="translate(440, 330)">
+    <rect width="270" height="175" class="box-a"/>
+    <rect width="270" height="28" class="head-a" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-a"/>
+    <text x="135" y="19" class="title-text">ASIGNACIONES_ENTRENADOR</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_asignacion : INT</text>
+    <text x="12" y="68" class="attr-fk">FK  id_socio : INT</text>
+    <text x="12" y="88" class="attr-fk">FK  id_entrenador : INT</text>
+    <text x="12" y="108" class="attr-reg">    fecha_asignacion : DATETIME</text>
+    <text x="12" y="128" class="attr-reg">    fecha_finalizacion : DATETIME</text>
+    <text x="12" y="148" class="attr-reg">    estado : ENUM(activa,final)</text>
+    <text x="12" y="168" class="attr-reg">    observaciones : VARCHAR(255)</text>
+  </g>
+
+  <!-- Entidad Débil HISTORIAS_EXITO -->
+  <g transform="translate(440, 560)">
+    <rect width="270" height="210" class="box-h"/>
+    <rect width="270" height="28" class="head-h" rx="6"/>
+    <rect width="270" height="10" y="18" class="head-h"/>
+    <text x="135" y="19" class="title-text">HISTORIAS_EXITO [Débil]</text>
+    <line x1="0" y1="28" x2="270" y2="28" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="12" y="48" class="attr-pk">PK  id_historia : INT</text>
+    <text x="12" y="68" class="attr-fk">FK  id_socio : INT (Obligatorio)</text>
+    <text x="12" y="88" class="attr-reg">    titulo : VARCHAR(120)</text>
+    <text x="12" y="108" class="attr-reg">    descripcion : TEXT</text>
+    <text x="12" y="128" class="attr-reg">    peso_inicial : DECIMAL(5,2)</text>
+    <text x="12" y="148" class="attr-reg">    peso_actual : DECIMAL(5,2)</text>
+    <text x="12" y="168" class="attr-reg">    foto_antes / foto_despues</text>
+    <text x="12" y="188" class="attr-reg">    visible_publico : BOOLEAN</text>
+    <text x="12" y="204" class="attr-reg">    fecha_creacion : DATETIME</text>
+  </g>
+
+  <!-- Lineas de Relacion con Patas de Gallo -->
+  <!-- USUARIOS a SOCIOS -->
+  <line x1="440" y1="200" x2="185" y2="200" class="line-u"/>
+  <line x1="185" y1="200" x2="185" y2="320" class="line-u"/>
+  <text x="200" y="220" class="card-text">1 : 0..1 (es_un)</text>
+
+  <!-- USUARIOS a ENTRENADORES -->
+  <line x1="710" y1="200" x2="965" y2="200" class="line-u"/>
+  <line x1="965" y1="200" x2="965" y2="320" class="line-u"/>
+  <text x="840" y="220" class="card-text">1 : 0..1 (es_un)</text>
+
+  <!-- SOCIOS a ASIGNACIONES -->
+  <line x1="320" y1="410" x2="440" y2="410" class="line-a"/>
+  <text x="330" y="400" class="card-text">1 : 0..N (recibe)</text>
+
+  <!-- ENTRENADORES a ASIGNACIONES -->
+  <line x1="830" y1="410" x2="710" y2="410" class="line-a"/>
+  <text x="730" y="400" class="card-text">1 : 0..N (atiende)</text>
+
+  <!-- PLANES a SOCIOS -->
+  <line x1="185" y1="580" x2="185" y2="515" class="line-p"/>
+  <text x="195" y="550" class="card-text">1 : 0..N (contrata)</text>
+
+  <!-- SOCIOS a HISTORIAS_EXITO -->
+  <path d="M 320 480 L 380 480 L 380 660 L 440 660" fill="none" class="line-h"/>
+  <text x="325" y="470" class="card-text">1 : 0..N (documenta [existencial])</text>
+
+</svg>

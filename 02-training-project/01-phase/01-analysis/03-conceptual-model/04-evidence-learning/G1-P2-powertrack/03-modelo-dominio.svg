@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 820" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .box { fill: #1e293b; stroke: #38bdf8; stroke-width: 2; rx: 8; }
+      .box-assoc { fill: #1e293b; stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 4,4; rx: 8; }
+      .header-base { fill: #38bdf8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: bold; }
+      .header-text { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: bold; text-anchor: middle; }
+      .attr-text { fill: #cbd5e1; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; }
+      .stereo { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-style: italic; text-anchor: middle; }
+      .line { stroke: #94a3b8; stroke-width: 2; }
+      .gen-line { stroke: #38bdf8; stroke-width: 2; }
+      .mult { fill: #38bdf8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .assoc-name { fill: #cbd5e1; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-style: italic; }
+      .title-main { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 22px; font-weight: bold; }
+      .title-sub { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="gen-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <polygon points="0,0 12,6 0,12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1150" height="820" class="bg"/>
+
+  <!-- Titles -->
+  <text x="40" y="45" class="title-main">PowerTrack V1 — Modelo de Dominio (Análisis Conceptual)</text>
+  <text x="40" y="70" class="title-sub">8 Clases Conceptuales · Sin métodos · Generalización y Clase de Asociación Formalizada</text>
+
+  <!-- Superclase Usuario (Abstracta) -->
+  <g transform="translate(430, 90)">
+    <rect width="250" height="150" class="box"/>
+    <rect width="250" height="32" fill="#0369a1" rx="8"/>
+    <rect width="250" height="10" y="22" fill="#0369a1"/>
+    <text x="125" y="15" class="stereo">&lt;&lt;conceptual / abstract&gt;&gt;</text>
+    <text x="125" y="27" class="header-text">Usuario</text>
+    <line x1="0" y1="32" x2="250" y2="32" stroke="#38bdf8" stroke-width="2"/>
+    <text x="12" y="52" class="attr-text">- id_usuario: int</text>
+    <text x="12" y="70" class="attr-text">- nombre: string</text>
+    <text x="12" y="88" class="attr-text">- email: string</text>
+    <text x="12" y="106" class="attr-text">- password_hash: string</text>
+    <text x="12" y="124" class="attr-text">- rol: TipoRol {socio,coach,admin}</text>
+    <text x="12" y="142" class="attr-text">- activo: boolean</text>
+  </g>
+
+  <!-- Lineas de herencia -->
+  <line x1="160" y1="280" x2="555" y2="280" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="555" y1="280" x2="940" y2="280" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="555" y1="280" x2="555" y2="242" class="gen-line" marker-end="url(#gen-arrow)"/>
+  
+  <line x1="160" y1="280" x2="160" y2="310" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="555" y1="280" x2="555" y2="310" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="940" y1="280" x2="940" y2="310" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Subclase Socio -->
+  <g transform="translate(40, 310)">
+    <rect width="250" height="150" class="box"/>
+    <rect width="250" height="30" fill="#0f766e" rx="8"/>
+    <rect width="250" height="10" y="20" fill="#0f766e"/>
+    <text x="125" y="20" class="header-text">Socio</text>
+    <line x1="0" y1="30" x2="250" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- telefono: string</text>
+    <text x="12" y="70" class="attr-text">- direccion: string</text>
+    <text x="12" y="88" class="attr-text">- fecha_fin_membresia: date</text>
+    <text x="12" y="106" class="attr-text">- estado_membresia: EstadoPlan</text>
+    <text x="12" y="124" class="attr-text">- semaforo_vigencia: Indicador</text>
+    <text x="12" y="142" class="attr-text">- requiere_asignacion: boolean</text>
+  </g>
+
+  <!-- Subclase Entrenador -->
+  <g transform="translate(430, 310)">
+    <rect width="250" height="150" class="box"/>
+    <rect width="250" height="30" fill="#0f766e" rx="8"/>
+    <rect width="250" height="10" y="20" fill="#0f766e"/>
+    <text x="125" y="20" class="header-text">Entrenador</text>
+    <line x1="0" y1="30" x2="250" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- especialidad: string</text>
+    <text x="12" y="70" class="attr-text">- experiencia_anios: int</text>
+    <text x="12" y="88" class="attr-text">- certificaciones: string</text>
+    <text x="12" y="106" class="attr-text">- biografia: text</text>
+    <text x="12" y="124" class="attr-text">- cupo_maximo_socios: int</text>
+    <text x="12" y="142" class="attr-text">- disponible: boolean</text>
+  </g>
+
+  <!-- Subclase Administrador -->
+  <g transform="translate(820, 310)">
+    <rect width="240" height="110" class="box"/>
+    <rect width="240" height="30" fill="#0f766e" rx="8"/>
+    <rect width="240" height="10" y="20" fill="#0f766e"/>
+    <text x="120" y="20" class="header-text">Administrador</text>
+    <line x1="0" y1="30" x2="240" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- nivel_acceso: string</text>
+    <text x="12" y="70" class="attr-text">- departamento: string</text>
+    <text x="12" y="88" class="attr-text">- ultimo_acceso: datetime</text>
+  </g>
+
+  <!-- PlanMembresia -->
+  <g transform="translate(40, 570)">
+    <rect width="250" height="150" class="box"/>
+    <rect width="250" height="30" fill="#1e3a8a" rx="8"/>
+    <rect width="250" height="10" y="20" fill="#1e3a8a"/>
+    <text x="125" y="20" class="header-text">PlanMembresia</text>
+    <line x1="0" y1="30" x2="250" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- id_plan: int</text>
+    <text x="12" y="70" class="attr-text">- nombre: string</text>
+    <text x="12" y="88" class="attr-text">- precio: decimal</text>
+    <text x="12" y="106" class="attr-text">- duracion_dias: int</text>
+    <text x="12" y="124" class="attr-text">- incluye_coach: boolean</text>
+    <text x="12" y="142" class="attr-text">- activo: boolean</text>
+  </g>
+
+  <!-- VigenciaMembresia -->
+  <g transform="translate(430, 570)">
+    <rect width="250" height="130" class="box"/>
+    <rect width="250" height="30" fill="#1e3a8a" rx="8"/>
+    <rect width="250" height="10" y="20" fill="#1e3a8a"/>
+    <text x="125" y="20" class="header-text">VigenciaMembresia</text>
+    <line x1="0" y1="30" x2="250" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- fecha_inicio: date</text>
+    <text x="12" y="70" class="attr-text">- fecha_fin: date</text>
+    <text x="12" y="88" class="attr-text">- dias_restantes: int</text>
+    <text x="12" y="106" class="attr-text">- estado: EstadoVigencia</text>
+    <text x="12" y="124" class="attr-text">- color_alerta: ColorRGB</text>
+  </g>
+
+  <!-- HistoriaTransformacion -->
+  <g transform="translate(820, 520)">
+    <rect width="250" height="160" class="box"/>
+    <rect width="250" height="30" fill="#1e3a8a" rx="8"/>
+    <rect width="250" height="10" y="20" fill="#1e3a8a"/>
+    <text x="125" y="20" class="header-text">HistoriaTransformacion</text>
+    <line x1="0" y1="30" x2="250" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="52" class="attr-text">- id_historia: int</text>
+    <text x="12" y="70" class="attr-text">- titulo: string</text>
+    <text x="12" y="88" class="attr-text">- descripcion: text</text>
+    <text x="12" y="106" class="attr-text">- peso_inicial: decimal</text>
+    <text x="12" y="124" class="attr-text">- peso_actual: decimal</text>
+    <text x="12" y="142" class="attr-text">- foto_antes: string (URL)</text>
+    <text x="12" y="156" class="attr-text">- visible_publico: boolean</text>
+  </g>
+
+  <!-- Clase de Asociacion: AsignacionEntrenador -->
+  <g transform="translate(250, 420)">
+    <rect width="220" height="120" class="box-assoc"/>
+    <rect width="220" height="26" fill="#854d0e" rx="8"/>
+    <rect width="220" height="8" y="18" fill="#854d0e"/>
+    <text x="110" y="14" class="stereo">&lt;&lt;association class&gt;&gt;</text>
+    <text x="110" y="24" class="header-text" font-size="13">AsignacionEntrenador</text>
+    <line x1="0" y1="26" x2="220" y2="26" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="10" y="44" class="attr-text">- id_asignacion: int</text>
+    <text x="10" y="60" class="attr-text">- fecha_asignacion: datetime</text>
+    <text x="10" y="76" class="attr-text">- fecha_finalizacion: datetime</text>
+    <text x="10" y="92" class="attr-text">- estado: {activa, inactiva}</text>
+    <text x="10" y="108" class="attr-text">- observaciones: string</text>
+  </g>
+
+  <!-- Relaciones entre clases -->
+  <!-- Socio - Entrenador asociacion N:M -->
+  <line x1="290" y1="380" x2="430" y2="380" class="line"/>
+  <text x="295" y="372" class="mult">0..1</text>
+  <text x="400" y="372" class="mult">0..*</text>
+  <text x="330" y="396" class="assoc-name">entrena</text>
+
+  <!-- Union con clase de asociacion -->
+  <line x1="360" y1="380" x2="360" y2="420" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+  <!-- Socio - PlanMembresia (1 a 0..1) -->
+  <line x1="160" y1="460" x2="160" y2="570" class="line"/>
+  <text x="165" y="480" class="mult">1..*</text>
+  <text x="165" y="555" class="mult">1</text>
+  <text x="85" y="515" class="assoc-name">suscribe &gt;</text>
+
+  <!-- Socio - VigenciaMembresia (1 a 1) -->
+  <line x1="290" y1="450" x2="430" y2="600" class="line"/>
+  <text x="295" y="465" class="mult">1</text>
+  <text x="405" y="590" class="mult">1</text>
+  <text x="320" y="525" class="assoc-name">posee &gt;</text>
+
+  <!-- Socio - HistoriaTransformacion (1 a 0..*) -->
+  <line x1="290" y1="410" x2="820" y2="560" class="line"/>
+  <text x="300" y="425" class="mult">1</text>
+  <text x="785" y="555" class="mult">0..*</text>
+  <text x="560" y="480" class="assoc-name">publica &gt;</text>
+
+</svg>

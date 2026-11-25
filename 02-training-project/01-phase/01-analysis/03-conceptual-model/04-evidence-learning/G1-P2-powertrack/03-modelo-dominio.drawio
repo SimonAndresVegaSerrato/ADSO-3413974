@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T14:48:00.000Z" agent="Antigravity Senior Architect" version="24.0.0" type="device">
+  <diagram id="powertrack-domain-model" name="Modelo de Dominio - PowerTrack V1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Clase Abstracta Usuario -->
+        <mxCell id="cls_usuario" value="&lt;&lt;Abstract&gt;&gt;&#xa;Usuario&#xa;--&#xa;+ documentoIdentidad : String&#xa;+ nombreCompleto : String&#xa;+ correoElectronico : String&#xa;+ telefonoContacto : String&#xa;+ fechaRegistro : Date" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e0f2fe;strokeColor=#0284c7;" vertex="1" parent="1">
+          <mxGeometry x="470" y="40" width="220" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Subclases Generalizadas -->
+        <mxCell id="cls_socio" value="Socio&#xa;--&#xa;+ fechaNacimiento : Date&#xa;+ objetivoFisico : String&#xa;+ fotoPerfil : String&#xa;+ fechaVencimiento : Date" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#0284c7;" vertex="1" parent="1">
+          <mxGeometry x="220" y="240" width="190" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_coach" value="Entrenador&#xa;--&#xa;+ especialidadDeportiva : String&#xa;+ cupoMaximo : Integer&#xa;+ estadoDisponibilidad : Boolean" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="485" y="240" width="190" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_admin" value="Administrador&#xa;--&#xa;+ nivelAcceso : String&#xa;+ areaGestion : String" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#db2777;" vertex="1" parent="1">
+          <mxGeometry x="750" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Herencia / Generalizacion -->
+        <mxCell id="gen_socio" edge="1" parent="1" source="cls_socio" target="cls_usuario" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;strokeColor=#0284c7;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_coach" edge="1" parent="1" source="cls_coach" target="cls_usuario" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;strokeColor=#0284c7;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_admin" edge="1" parent="1" source="cls_admin" target="cls_usuario" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;strokeColor=#0284c7;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Conceptos de Negocio -->
+        <mxCell id="cls_plan" value="PlanMembresia&#xa;--&#xa;+ nombrePlan : String&#xa;+ tarifaOficial : Decimal&#xa;+ duracionDias : Integer&#xa;+ permiteEntrenador : Boolean&#xa;+ permiteNutricion : Boolean" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="220" y="600" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_vigencia" value="VigenciaMembresia&#xa;--&#xa;+ fechaInicio : Date&#xa;+ fechaFin : Date&#xa;+ estadoCalculado : String&#xa;+ diasRestantes : Integer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#0284c7;" vertex="1" parent="1">
+          <mxGeometry x="220" y="420" width="190" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_historia" value="HistoriaTransformacion&#xa;--&#xa;+ testimonioProgreso : String&#xa;+ fechaPublicacion : Date&#xa;+ estadoAprobacion : String" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="50" y="420" width="140" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Clase de Asociacion -->
+        <mxCell id="cls_asig" value="&lt;&lt;AssociationClass&gt;&gt;&#xa;AsignacionEntrenador&#xa;--&#xa;+ fechaAsignacion : Date&#xa;+ estadoAsignacion : String&#xa;+ observaciones : String" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fef3c7;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="485" y="420" width="190" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Asociaciones -->
+        <mxCell id="assoc_s_vig" edge="1" parent="1" source="cls_socio" target="cls_vigencia" style="endArrow=none;html=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_s_vig1" value="1" style="edgeLabel;html=1;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_s_vig">
+          <mxGeometry x="-0.8" y="2" relative="1" as="geometry"><mxPoint x="8" y="5" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_s_vig2" value="1..*" style="edgeLabel;html=1;align=right;verticalAlign=top;" connectable="0" vertex="1" parent="assoc_s_vig">
+          <mxGeometry x="0.8" y="2" relative="1" as="geometry"><mxPoint x="8" y="-5" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc_vig_plan" edge="1" parent="1" source="cls_vigencia" target="cls_plan" style="endArrow=none;html=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_vp1" value="*" style="edgeLabel;html=1;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_vig_plan">
+          <mxGeometry x="-0.8" y="2" relative="1" as="geometry"><mxPoint x="8" y="5" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_vp2" value="1" style="edgeLabel;html=1;align=right;verticalAlign=top;" connectable="0" vertex="1" parent="assoc_vig_plan">
+          <mxGeometry x="0.8" y="2" relative="1" as="geometry"><mxPoint x="8" y="-5" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc_s_h" edge="1" parent="1" source="cls_socio" target="cls_historia" style="endArrow=none;html=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Vinculo Socio - Coach -->
+        <mxCell id="assoc_s_c" edge="1" parent="1" source="cls_socio" target="cls_coach" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#d97706;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Vinculo de Clase de Asociacion (Linea discontinua) -->
+        <mxCell id="assoc_link_asig" edge="1" parent="1" source="cls_asig" target="assoc_s_c" style="endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#d97706;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
