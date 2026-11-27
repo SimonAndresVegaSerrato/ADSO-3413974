@@ -1,0 +1,100 @@
+<mxfile host="Electron" modified="2026-11-28T10:05:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="componentes_powertrack_v1" name="Vista de Componentes PowerTrack V1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="850" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Titulo -->
+        <mxCell id="title" value="PowerTrack V1 — Vista de Componentes del Software (UML 2.5)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="700" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Capa UI -->
+        <mxCell id="box_ui" value="Capa de Presentación Web (Vistas HTML / PHP)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f1f5f9;strokeColor=#64748b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="70" width="1140" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui_content" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=none;" vertex="1" parent="box_ui">
+          <mxGeometry y="26" width="1140" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="view_auth" value="&lt;&lt;component&gt;&gt;&#xa;Vista Acceso&#xa;(login.php / registro.php)" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="120" y="105" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="view_socio" value="&lt;&lt;component&gt;&gt;&#xa;Vista Portal Socio&#xa;(perfil.php / actualizar_plan.php)" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="460" y="105" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="view_admin" value="&lt;&lt;component&gt;&gt;&#xa;Vista Dashboard Admin&#xa;(admin.php)" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="840" y="105" width="220" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Componente 1: AuthComponent -->
+        <mxCell id="cmp_auth" value="&lt;&lt;component&gt;&gt;&#xa;AuthComponent&#xa;--&#xa;+ IAuthService&#xa;+ ISecurityGuard&#xa;--&#xa;Clases: Usuario, AuthGuard,&#xa;CsrfManager, SessionManager" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="240" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Componente 2: SocioComponent -->
+        <mxCell id="cmp_socio" value="&lt;&lt;component&gt;&gt;&#xa;SocioComponent&#xa;--&#xa;+ ISocioService&#xa;+ IMembershipManagement&#xa;--&#xa;Clases: Socio, PlanMembresia,&#xa;VigenciaMembresia, Estrategias GoF" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0d9488;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="250" width="260" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Componente 3: CoachComponent -->
+        <mxCell id="cmp_coach" value="&lt;&lt;component&gt;&gt;&#xa;CoachComponent&#xa;--&#xa;+ ITrainerAssignment&#xa;+ ICoachDashboard&#xa;--&#xa;Clases: Entrenador,&#xa;AsignacionEntrenador, Policy" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="240" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Componente 4: AdminComponent -->
+        <mxCell id="cmp_admin" value="&lt;&lt;component&gt;&gt;&#xa;AdminComponent&#xa;--&#xa;+ IAdminDashboard&#xa;+ IPlanCatalogManagement&#xa;--&#xa;Clases: Administrador,&#xa;AdminController, PlanMembresia" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="460" width="260" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Componente 5: PersistenceComponent -->
+        <mxCell id="cmp_persist" value="&lt;&lt;component&gt;&gt;&#xa;PersistenceComponent&#xa;--&#xa;+ IPersistenceConnection&#xa;+ IRepositories&#xa;--&#xa;Clases: DatabaseConnection,&#xa;SocioRepository, PlanRepository" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9333ea;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="670" width="260" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Motor Externo MariaDB -->
+        <mxCell id="ext_db" value="MariaDB 10.4+&#xa;[ironforge_gym]" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#1e293b;strokeColor=#38bdf8;fontColor=#ffffff;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="700" width="140" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Conexiones UI a Componentes -->
+        <mxCell id="c_ui_auth" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="view_auth" target="cmp_auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_ui_socio" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="view_socio" target="cmp_socio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_ui_admin" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="view_admin" target="cmp_admin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dependencias entre componentes -->
+        <!-- SocioComponent requiere AuthComponent -->
+        <mxCell id="dep_socio_auth" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#0284c7;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_socio" target="cmp_auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- SocioComponent requiere CoachComponent -->
+        <mxCell id="dep_socio_coach" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#ea580c;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_socio" target="cmp_coach">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- SocioComponent requiere PersistenceComponent -->
+        <mxCell id="dep_socio_persist" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#9333ea;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_socio" target="cmp_persist">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AdminComponent requiere PersistenceComponent -->
+        <mxCell id="dep_admin_persist" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;strokeWidth=1.5;strokeColor=#9333ea;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_admin" target="cmp_persist">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- PersistenceComponent hacia MariaDB -->
+        <mxCell id="dep_persist_db" style="endArrow=block;endSize=8;html=1;rounded=0;strokeWidth=2;strokeColor=#38bdf8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_persist" target="ext_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

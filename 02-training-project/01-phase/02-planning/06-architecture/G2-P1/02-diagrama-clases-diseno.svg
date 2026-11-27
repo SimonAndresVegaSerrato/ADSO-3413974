@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 920" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .box { fill: #1e293b; stroke: #0284c7; stroke-width: 2; rx: 6; }
+      .box-strat { fill: #1e293b; stroke: #ea580c; stroke-width: 2; rx: 6; }
+      .box-infra { fill: #1e293b; stroke: #64748b; stroke-width: 2; rx: 6; }
+      .box-comp { fill: #1e293b; stroke: #a855f7; stroke-width: 2; rx: 6; }
+      .head-u { fill: #0369a1; }
+      .head-sub { fill: #0f766e; }
+      .head-plan { fill: #b45309; }
+      .head-strat { fill: #c2410c; }
+      .head-comp { fill: #7e22ce; }
+      .head-infra { fill: #334155; }
+      .title-text { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: bold; text-anchor: middle; }
+      .stereo { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-style: italic; text-anchor: middle; }
+      .attr-text { fill: #cbd5e1; font-family: 'Consolas', monospace; font-size: 11px; }
+      .meth-text { fill: #38bdf8; font-family: 'Consolas', monospace; font-size: 11px; }
+      .line { stroke: #0284c7; stroke-width: 2; }
+      .line-strat { stroke: #ea580c; stroke-width: 2; stroke-dasharray: 4,4; }
+      .line-comp { stroke: #a855f7; stroke-width: 2; }
+      .mult { fill: #38bdf8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: bold; }
+      .main-title { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: bold; }
+      .sub-title { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; }
+    </style>
+    <marker id="gen-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <polygon points="0,0 12,6 0,12" fill="#1e293b" stroke="#0284c7" stroke-width="2"/>
+    </marker>
+    <marker id="impl-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <polygon points="0,0 12,6 0,12" fill="#1e293b" stroke="#ea580c" stroke-width="2"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <polygon points="6,0 12,6 6,12 0,6" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <rect width="1350" height="920" class="bg"/>
+
+  <text x="40" y="40" class="main-title">PowerTrack V1 — Diagrama de Clases de Diseño (OOP / Patrones GoF)</text>
+  <text x="40" y="65" class="sub-title">12 Clases · Visibilidad y Métodos Tipados · Polimorfismo (Strategy) · Composición y Agregación · Singleton y Repository</text>
+
+  <!-- Superclase Usuario -->
+  <g transform="translate(530, 90)">
+    <rect width="280" height="190" class="box"/>
+    <rect width="280" height="28" class="head-u" rx="6"/>
+    <rect width="280" height="10" y="18" class="head-u"/>
+    <text x="140" y="14" class="stereo">&lt;&lt;abstract&gt;&gt;</text>
+    <text x="140" y="24" class="title-text">Usuario</text>
+    <line x1="0" y1="28" x2="280" y2="28" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="10" y="46" class="attr-text"># idUsuario : int</text>
+    <text x="10" y="62" class="attr-text"># nombre : string</text>
+    <text x="10" y="78" class="attr-text"># email : string</text>
+    <text x="10" y="94" class="attr-text"># passwordHash : string</text>
+    <text x="10" y="110" class="attr-text"># rol : string</text>
+    <text x="10" y="126" class="attr-text"># activo : bool</text>
+    <line x1="0" y1="134" x2="280" y2="134" stroke="#0284c7" stroke-width="1"/>
+    <text x="10" y="152" class="meth-text">+ verificarPassword(plain: str): bool</text>
+    <text x="10" y="168" class="meth-text">+ getIdUsuario(): int</text>
+    <text x="10" y="184" class="meth-text">+ getRol(): string</text>
+  </g>
+
+  <!-- Lineas de Herencia hacia Usuario -->
+  <line x1="200" y1="310" x2="670" y2="310" stroke="#0284c7" stroke-width="2"/>
+  <line x1="670" y1="310" x2="1140" y2="310" stroke="#0284c7" stroke-width="2"/>
+  <line x1="670" y1="310" x2="670" y2="282" stroke="#0284c7" stroke-width="2" marker-end="url(#gen-arrow)"/>
+
+  <line x1="200" y1="310" x2="200" y2="340" stroke="#0284c7" stroke-width="2"/>
+  <line x1="670" y1="310" x2="670" y2="340" stroke="#0284c7" stroke-width="2"/>
+  <line x1="1140" y1="310" x2="1140" y2="340" stroke="#0284c7" stroke-width="2"/>
+
+  <!-- Subclase Socio -->
+  <g transform="translate(50, 340)">
+    <rect width="300" height="190" class="box"/>
+    <rect width="300" height="28" class="head-sub" rx="6"/>
+    <rect width="300" height="10" y="18" class="head-sub"/>
+    <text x="150" y="20" class="title-text">Socio</text>
+    <line x1="0" y1="28" x2="300" y2="28" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="10" y="46" class="attr-text">- telefono : string</text>
+    <text x="10" y="62" class="attr-text">- direccion : string</text>
+    <text x="10" y="78" class="attr-text">- planActual : PlanMembresia</text>
+    <text x="10" y="94" class="attr-text">- vigencia : VigenciaMembresia</text>
+    <line x1="0" y1="102" x2="300" y2="102" stroke="#0d9488" stroke-width="1"/>
+    <text x="10" y="120" class="meth-text">+ suscribirPlan(plan, inicio): void</text>
+    <text x="10" y="138" class="meth-text">+ calcularEstadoSemaforo(): string</text>
+    <text x="10" y="156" class="meth-text">+ tieneCoachAsignado(): bool</text>
+    <text x="10" y="174" class="meth-text">+ getAsignacionActiva(): Asignacion</text>
+  </g>
+
+  <!-- Subclase Entrenador -->
+  <g transform="translate(530, 340)">
+    <rect width="280" height="180" class="box"/>
+    <rect width="280" height="28" class="head-sub" rx="6"/>
+    <rect width="280" height="10" y="18" class="head-sub"/>
+    <text x="140" y="20" class="title-text">Entrenador</text>
+    <line x1="0" y1="28" x2="280" y2="28" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="10" y="46" class="attr-text">- especialidad : string</text>
+    <text x="10" y="62" class="attr-text">- experienciaAnios : int</text>
+    <text x="10" y="78" class="attr-text">- disponible : bool</text>
+    <text x="10" y="94" class="attr-text">- sociosAsignados : List&lt;Socio&gt;</text>
+    <line x1="0" y1="102" x2="280" y2="102" stroke="#0d9488" stroke-width="1"/>
+    <text x="10" y="120" class="meth-text">+ asignarSocio(socio): bool</text>
+    <text x="10" y="138" class="meth-text">+ desasignarSocio(idSocio): void</text>
+    <text x="10" y="156" class="meth-text">+ obtenerSociosActivos(): List</text>
+    <text x="10" y="172" class="meth-text">+ estaDisponible(): bool</text>
+  </g>
+
+  <!-- Subclase Administrador -->
+  <g transform="translate(1000, 340)">
+    <rect width="280" height="150" class="box"/>
+    <rect width="280" height="28" class="head-sub" rx="6"/>
+    <rect width="280" height="10" y="18" class="head-sub"/>
+    <text x="140" y="20" class="title-text">Administrador</text>
+    <line x1="0" y1="28" x2="280" y2="28" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="10" y="46" class="attr-text">- nivelAcceso : string</text>
+    <text x="10" y="62" class="attr-text">- departamento : string</text>
+    <line x1="0" y1="74" x2="280" y2="74" stroke="#0d9488" stroke-width="1"/>
+    <text x="10" y="94" class="meth-text">+ crearPlan(plan): bool</text>
+    <text x="10" y="112" class="meth-text">+ modificarPlan(id, datos): bool</text>
+    <text x="10" y="130" class="meth-text">+ supervisarAuditoria(): array</text>
+  </g>
+
+  <!-- PlanMembresia -->
+  <g transform="translate(50, 580)">
+    <rect width="300" height="180" class="box"/>
+    <rect width="300" height="28" class="head-plan" rx="6"/>
+    <rect width="300" height="10" y="18" class="head-plan"/>
+    <text x="150" y="20" class="title-text">PlanMembresia</text>
+    <line x1="0" y1="28" x2="300" y2="28" stroke="#d97706" stroke-width="1.5"/>
+    <text x="10" y="46" class="attr-text">- idPlan : int</text>
+    <text x="10" y="62" class="attr-text">- nombre : string</text>
+    <text x="10" y="78" class="attr-text">- precio : float</text>
+    <text x="10" y="94" class="attr-text">- duracionDias : int</text>
+    <text x="10" y="110" class="attr-text">- incluyeCoach : bool</text>
+    <line x1="0" y1="118" x2="300" y2="118" stroke="#d97706" stroke-width="1"/>
+    <text x="10" y="136" class="meth-text">+ calcularVigencia(inicio): DateTime</text>
+    <text x="10" y="154" class="meth-text">+ permiteCoach(): bool</text>
+    <text x="10" y="172" class="meth-text">+ getPrecio(): float</text>
+  </g>
+
+  <!-- Interfaz Strategy -->
+  <g transform="translate(480, 580)">
+    <rect width="380" height="100" class="box-strat"/>
+    <rect width="380" height="28" class="head-strat" rx="6"/>
+    <rect width="380" height="10" y="18" class="head-strat"/>
+    <text x="190" y="13" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+    <text x="190" y="24" class="title-text">IEstrategiaCalculoVigencia</text>
+    <line x1="0" y1="28" x2="380" y2="28" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="10" y="52" class="meth-text">+ calcularFechaFin(inicio: DateTime, dias: int): DateTime</text>
+    <text x="10" y="76" class="meth-text">+ evaluarSemaforo(diasRestantes: int): string</text>
+  </g>
+
+  <!-- Implementaciones Strategy -->
+  <g transform="translate(410, 740)">
+    <rect width="250" height="90" class="box-strat"/>
+    <rect width="250" height="24" class="head-strat" rx="6"/>
+    <text x="125" y="16" class="title-text" font-size="12">EstrategiaVigenciaEstandar</text>
+    <text x="8" y="44" class="meth-text" font-size="10">+ calcularFechaFin(...): DateTime</text>
+    <text x="8" y="66" class="meth-text" font-size="10">+ evaluarSemaforo(...): string</text>
+  </g>
+
+  <g transform="translate(680, 740)">
+    <rect width="250" height="90" class="box-strat"/>
+    <rect width="250" height="24" class="head-strat" rx="6"/>
+    <text x="125" y="16" class="title-text" font-size="12">EstrategiaVigenciaPremium</text>
+    <text x="8" y="44" class="meth-text" font-size="10">+ calcularFechaFin(...): DateTime</text>
+    <text x="8" y="66" class="meth-text" font-size="10">+ evaluarSemaforo(...): string</text>
+  </g>
+
+  <!-- Flechas de implementacion Strategy -->
+  <line x1="535" y1="740" x2="570" y2="682" class="line-strat" marker-end="url(#impl-arrow)"/>
+  <line x1="805" y1="740" x2="770" y2="682" class="line-strat" marker-end="url(#impl-arrow)"/>
+
+  <!-- Composicion VigenciaMembresia en Socio -->
+  <g transform="translate(50, 790)">
+    <rect width="300" height="100" class="box-comp"/>
+    <rect width="300" height="24" class="head-comp" rx="6"/>
+    <text x="150" y="16" class="title-text" font-size="12">VigenciaMembresia</text>
+    <text x="10" y="42" class="attr-text">- fechaInicio : DateTime | - fechaFin : DateTime</text>
+    <text x="10" y="60" class="attr-text">- diasRestantes : int | - colorSemaforo : string</text>
+    <text x="10" y="82" class="meth-text">+ actualizarDiasRestantes(): int | + estaVencida(): bool</text>
+  </g>
+  <line x1="200" y1="790" x2="200" y2="532" class="line-comp" marker-end="url(#comp-diamond)"/>
+
+  <!-- Singleton DatabaseConnection -->
+  <g transform="translate(1000, 560)">
+    <rect width="280" height="130" class="box-infra"/>
+    <rect width="280" height="24" class="head-infra" rx="6"/>
+    <text x="140" y="16" class="title-text" font-size="12">DatabaseConnection &lt;&lt;Singleton&gt;&gt;</text>
+    <text x="10" y="44" class="attr-text">- instancia : DatabaseConnection [static]</text>
+    <text x="10" y="62" class="attr-text">- conexion : mysqli</text>
+    <text x="10" y="86" class="meth-text">- __construct()</text>
+    <text x="10" y="104" class="meth-text">+ getInstancia(): DatabaseConnection [static]</text>
+    <text x="10" y="122" class="meth-text">+ getConnection(): mysqli</text>
+  </g>
+
+  <!-- SocioRepository -->
+  <g transform="translate(1000, 730)">
+    <rect width="280" height="110" class="box-infra"/>
+    <rect width="280" height="24" class="head-infra" rx="6"/>
+    <text x="140" y="16" class="title-text" font-size="12">SocioRepository &lt;&lt;Repository&gt;&gt;</text>
+    <text x="10" y="44" class="attr-text">- db : DatabaseConnection</text>
+    <text x="10" y="68" class="meth-text">+ buscarPorId(id: int): Socio</text>
+    <text x="10" y="86" class="meth-text">+ guardar(socio: Socio): bool</text>
+    <text x="10" y="104" class="meth-text">+ actualizarPlan(idSocio, idPlan): bool</text>
+  </g>
+  <line x1="1140" y1="730" x2="1140" y2="690" stroke="#64748b" stroke-width="2" stroke-dasharray="3,3"/>
+
+</svg>

@@ -1,0 +1,112 @@
+<mxfile host="Electron" modified="2026-11-28T10:00:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="clases_powertrack_v1" name="Diagrama de Clases PowerTrack V1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Titulo -->
+        <mxCell id="title" value="PowerTrack V1 — Diagrama de Clases de Diseño (OOP / Patrones GoF)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Clase Abstracta Usuario -->
+        <mxCell id="class_usuario" value="&lt;&lt;abstract&gt;&gt;&#xa;Usuario&#xa;--&#xa;# idUsuario : int&#xa;# nombre : string&#xa;# email : string&#xa;# passwordHash : string&#xa;# rol : string&#xa;# activo : bool&#xa;--&#xa;+ verificarPassword(plainPassword : string) : bool&#xa;+ getIdUsuario() : int&#xa;+ getRol() : string&#xa;+ esActivo() : bool" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e0f2fe;strokeColor=#0284c7;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="70" width="280" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- Subclase Socio -->
+        <mxCell id="class_socio" value="Socio&#xa;--&#xa;- telefono : string&#xa;- direccion : string&#xa;- fotoPerfil : string&#xa;- planActual : PlanMembresia&#xa;- vigencia : VigenciaMembresia&#xa;--&#xa;+ suscribirPlan(plan : PlanMembresia, inicio : DateTime) : void&#xa;+ calcularEstadoSemaforo() : string&#xa;+ tieneCoachAsignado() : bool&#xa;+ getAsignacionActiva() : AsignacionEntrenador" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ccfbf1;strokeColor=#0d9488;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="320" width="310" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Subclase Entrenador -->
+        <mxCell id="class_entrenador" value="Entrenador&#xa;--&#xa;- especialidad : string&#xa;- experienciaAnios : int&#xa;- disponible : bool&#xa;- sociosAsignados : List&lt;Socio&gt;&#xa;--&#xa;+ asignarSocio(socio : Socio) : bool&#xa;+ desasignarSocio(idSocio : int) : void&#xa;+ obtenerSociosActivos() : List&lt;Socio&gt;&#xa;+ estaDisponible() : bool" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ccfbf1;strokeColor=#0d9488;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="320" width="280" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Subclase Administrador -->
+        <mxCell id="class_admin" value="Administrador&#xa;--&#xa;- nivelAcceso : string&#xa;- departamento : string&#xa;--&#xa;+ crearPlan(plan : PlanMembresia) : bool&#xa;+ modificarPlan(idPlan : int, datos : array) : bool&#xa;+ supervisarAuditoria() : array" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ccfbf1;strokeColor=#0d9488;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="320" width="270" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Clase PlanMembresia -->
+        <mxCell id="class_plan" value="PlanMembresia&#xa;--&#xa;- idPlan : int&#xa;- nombre : string&#xa;- precio : float&#xa;- duracionDias : int&#xa;- incluyeCoach : bool&#xa;- estrategiaVigencia : IEstrategiaCalculoVigencia&#xa;--&#xa;+ calcularVigencia(inicio : DateTime) : DateTime&#xa;+ permiteCoach() : bool&#xa;+ getPrecio() : float&#xa;+ getDuracionDias() : int" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fef3c7;strokeColor=#d97706;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="580" width="310" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- Interfaz IEstrategiaCalculoVigencia -->
+        <mxCell id="class_iestrategia" value="&lt;&lt;interface&gt;&gt;&#xa;IEstrategiaCalculoVigencia&#xa;--&#xa;+ calcularFechaFin(inicio : DateTime, dias : int) : DateTime&#xa;+ evaluarSemaforo(diasRestantes : int) : string" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffedd5;strokeColor=#ea580c;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="580" width="320" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Implementacion 1: EstrategiaVigenciaEstandar -->
+        <mxCell id="class_est_estandar" value="EstrategiaVigenciaEstandar&#xa;--&#xa;+ calcularFechaFin(inicio : DateTime, dias : int) : DateTime&#xa;+ evaluarSemaforo(diasRestantes : int) : string" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffedd5;strokeColor=#ea580c;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="730" width="230" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Implementacion 2: EstrategiaVigenciaPremium -->
+        <mxCell id="class_est_premium" value="EstrategiaVigenciaPremium&#xa;--&#xa;+ calcularFechaFin(inicio : DateTime, dias : int) : DateTime&#xa;+ evaluarSemaforo(diasRestantes : int) : string" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffedd5;strokeColor=#ea580c;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="710" y="730" width="230" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Clase VigenciaMembresia (Composicion) -->
+        <mxCell id="class_vigencia" value="VigenciaMembresia&#xa;--&#xa;- fechaInicio : DateTime&#xa;- fechaFin : DateTime&#xa;- diasRestantes : int&#xa;- colorSemaforo : string&#xa;--&#xa;+ actualizarDiasRestantes() : int&#xa;+ getSemaforo() : string&#xa;+ estaVencida() : bool" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f3e8ff;strokeColor=#9333ea;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="800" width="250" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Clase AsignacionEntrenador (Agregacion) -->
+        <mxCell id="class_asignacion" value="AsignacionEntrenador&#xa;--&#xa;- idAsignacion : int&#xa;- socio : Socio&#xa;- entrenador : Entrenador&#xa;- fechaAsignacion : DateTime&#xa;- fechaFinalizacion : DateTime&#xa;- estado : string&#xa;--&#xa;+ finalizarPorDowngrade(motivo : string) : void&#xa;+ estaActiva() : bool" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fed7aa;strokeColor=#ea580c;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="830" width="270" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Singleton DatabaseConnection -->
+        <mxCell id="class_db" value="DatabaseConnection&#xa;--&#xa;- instancia : DatabaseConnection [static]&#xa;- conexion : mysqli&#xa;--&#xa;- __construct()&#xa;+ getInstancia() : DatabaseConnection [static]&#xa;+ getConnection() : mysqli" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e2e8f0;strokeColor=#475569;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="580" width="250" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Repositorio SocioRepository -->
+        <mxCell id="class_repo" value="SocioRepository&#xa;--&#xa;- db : DatabaseConnection&#xa;--&#xa;+ buscarPorId(id : int) : Socio&#xa;+ guardar(socio : Socio) : bool&#xa;+ actualizarPlan(idSocio : int, idPlan : int) : bool" style="shape=swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e2e8f0;strokeColor=#475569;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="740" width="250" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Relaciones -->
+        <!-- Herencia Usuario <- Socio -->
+        <mxCell id="rel_gen1" style="endArrow=block;endSize=12;endFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_socio" target="class_usuario">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Herencia Usuario <- Entrenador -->
+        <mxCell id="rel_gen2" style="endArrow=block;endSize=12;endFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_entrenador" target="class_usuario">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Herencia Usuario <- Administrador -->
+        <mxCell id="rel_gen3" style="endArrow=block;endSize=12;endFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_admin" target="class_usuario">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Implementacion Interfaz Estrategia Estandar -->
+        <mxCell id="rel_impl1" style="endArrow=block;endSize=10;endFill=0;dashed=1;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_est_estandar" target="class_iestrategia">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Implementacion Interfaz Estrategia Premium -->
+        <mxCell id="rel_impl2" style="endArrow=block;endSize=10;endFill=0;dashed=1;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_est_premium" target="class_iestrategia">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Composicion Socio *-- VigenciaMembresia -->
+        <mxCell id="rel_comp" style="endArrow=diamond;endFill=1;html=1;rounded=0;strokeWidth=2;strokeColor=#9333ea;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_vigencia" target="class_socio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Agregacion PlanMembresia o-- IEstrategia -->
+        <mxCell id="rel_agreg_plan" style="endArrow=oval;endFill=0;html=1;rounded=0;strokeWidth=2;strokeColor=#d97706;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_plan" target="class_iestrategia">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

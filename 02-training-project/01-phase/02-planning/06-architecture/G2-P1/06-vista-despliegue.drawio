@@ -1,0 +1,81 @@
+<mxfile host="Electron" modified="2026-11-28T10:10:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="despliegue_powertrack_v1" name="Vista de Despliegue PowerTrack V1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Titulo -->
+        <mxCell id="title" value="PowerTrack V1 — Vista de Despliegue del Software (Topología de 3 Nodos)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="670" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Nodo 1: Cliente -->
+        <mxCell id="node_cliente" value="«device»&#xa;Nodo Cliente: Dispositivo de Usuario&#xa;(Móvil / Desktop)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=15;fillColor=#e0f2fe;strokeColor=#0284c7;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="280" height="340" as="geometry"/>
+        </mxCell>
+        <!-- Execution env dentro de Cliente -->
+        <mxCell id="env_browser" value="«execution environment»&#xa;Navegador Web (Chrome, Edge, Safari)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="170" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_html" value="«artifact»&#xa;Vistas HTML5 / DOM Renderizado" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_browser">
+          <mxGeometry y="26" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_css" value="«artifact»&#xa;Hojas de Estilo CSS3 Responsivas" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_browser">
+          <mxGeometry y="76" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_js" value="«artifact»&#xa;Scripts Validación Client-Side JS" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_browser">
+          <mxGeometry y="126" width="240" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Nodo 2: Servidor de Aplicacion -->
+        <mxCell id="node_app" value="«device»&#xa;Nodo Servidor Web y de Aplicaciones&#xa;(Apache 2.4 + PHP 8.2)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=15;fillColor=#ccfbf1;strokeColor=#0d9488;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="100" width="310" height="340" as="geometry"/>
+        </mxCell>
+        <!-- Execution env dentro de App -->
+        <mxCell id="env_php" value="«execution environment»&#xa;Apache mod_ssl / PHP 8.2+ Runtime" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#0d9488;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="170" width="270" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_monolito" value="«artifact»&#xa;Monolito Modular PowerTrack V1&#xa;(src/, php/, PSR-4)" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_php">
+          <mxGeometry y="26" width="270" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_core_sec" value="«artifact»&#xa;Core Seguridad (AuthGuard, Csrf)" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_php">
+          <mxGeometry y="81" width="270" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_db_conn" value="«artifact»&#xa;DatabaseConnection Singleton" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_php">
+          <mxGeometry y="131" width="270" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Nodo 3: Servidor de Datos -->
+        <mxCell id="node_db" value="«device»&#xa;Nodo Servidor de Base de Datos&#xa;(MariaDB 10.4+ / RDBMS)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=15;fillColor=#fef3c7;strokeColor=#d97706;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="100" width="260" height="340" as="geometry"/>
+        </mxCell>
+        <!-- Execution env dentro de DB -->
+        <mxCell id="env_sql" value="«execution environment»&#xa;Motor MariaDB / InnoDB" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#d97706;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="170" width="220" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_schema" value="«artifact»&#xa;Base de Datos: ironforge_gym" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_sql">
+          <mxGeometry y="26" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_ibd" value="«artifact»&#xa;Archivos de Tablas .ibd &amp; Logs ACID" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_sql">
+          <mxGeometry y="86" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_backup" value="«artifact»&#xa;Tarea Backup Diario cron mysqldump" style="shape=module;align=left;spacingLeft=15;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_sql">
+          <mxGeometry y="136" width="220" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Conexiones / Protocolos -->
+        <!-- Cliente -> App -->
+        <mxCell id="link_c_app" value="HTTPS (TLS 1.3)&#xa;Puerto TCP 443&#xa;[Cifrado Extremo a Extremo]" style="endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_cliente" target="node_app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- App -> DB -->
+        <mxCell id="link_app_db" value="TCP / IP Interno&#xa;Puerto 3306 (127.0.0.1)&#xa;[Sin Exposición Pública]" style="endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#d97706;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_app" target="node_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
