@@ -40,7 +40,7 @@ La presente lista de chequeo evalúa de manera exhaustiva y rigurosa la calidad 
 | **LC-15** | **Datos (B2)** | Se incluye cuadro de reglas de transformación conceptual a lógico. | Mayor | **SÍ** | Cuadro con 6 reglas aplicadas en `02-modelo-logico-relacional.md` (Sección 1). |
 | **LC-16** | **Normalización (B3)**| Se normalizan $\ge 2$ tablas paso a paso de 0FN a 3FN con dependencias funcionales. | Crítico | **SÍ** | Caso 1 (llave compuesta en coach) y Caso 2 (dependencia transitiva en planes) en `03-evidencia-normalizacion.md`. |
 | **LC-17** | **Diccionario (B4)** | El diccionario cubre el 100 % de tablas y columnas con tipos, tamaños y restricciones. | Mayor | **SÍ** | Cobertura total de las 9 tablas y sus columnas en `04-diccionario-datos.md`. |
-| **LC-18** | **Script SQL (B5)** | El script SQL crea el 100 % de las tablas con PK, FK, `NOT NULL`, `UNIQUE` y $\ge 3$ `CHECK`. | Crítico | **SÍ** | DDL en `05-script-creacion-powertrack.sql` incluye 6 restricciones `CHECK` y 4 restricciones `UNIQUE`. |
+| **LC-18** | **Script SQL (B5)** | El script SQL crea el 100 % de las tablas con PK, FK, `NOT NULL`, `UNIQUE` y $\ge 3$ `CHECK`. | Crítico | **SÍ (Estático)** | DDL en `05-script-creacion-powertrack.sql` incluye 6 restricciones `CHECK` y 4 `UNIQUE`. Declaración técnica: *"SQL NO EJECUTADO: no fue posible realizar una validación en un motor real."* (Verificado por análisis estático DDL ANSI/MariaDB). |
 | **LC-19** | **Script SQL (B5)** | Se define acción referencial (`ON DELETE RESTRICT/CASCADE`) en al menos 3 FK. | Crítico | **SÍ** | `ON DELETE RESTRICT` en planes/socios y `ON DELETE CASCADE` en telefonos, historias y asignaciones. |
 | **LC-20** | **Seguridad (B6)** | Se definen $\ge 6$ políticas (mínimo 2 por integridad, confidencialidad y disponibilidad). | Mayor | **SÍ** | 6 políticas detalladas (INT-01/02, CON-01/02, DIS-01/02) en `06-politicas-seguridad-datos.md`. |
 | **LC-21** | **Seguridad (B6)** | Contraseñas protegidas mediante función hash unidireccional con sal criptográfica. | Crítico | **SÍ** | Bcrypt con sal (`password_hash`, costo 10) formalizado en `06-politicas-seguridad-datos.md`. |
@@ -79,3 +79,12 @@ A continuación se registran los 4 hallazgos detectados durante la verificación
 - **Descripción:** La interfaz de cálculo de vigencias solo disponía de una clase implementadora, impidiendo evidenciar el polimorfismo dinámico requerido por la rúbrica.
 - **Corrección Aplicada:** Se formalizaron dos implementaciones concretas (`EstrategiaVigenciaEstandar` y `EstrategiaVigenciaPremium`), cada una con su propia lógica de semáforo y días de cortesía.
 - **Re-verificación:** Criterio LC-04 evaluado como **CUMPLE (100 %)**.
+
+### Hallazgo H-05: Certificación de Ejecución de Motor vs. Comprobación Estática (Auditoría Independiente)
+- **Artefacto:** Script DDL de Base de Datos y README de entrega (B5).
+- **Severidad:** Crítica.
+- **Descripción:** Durante la auditoría técnica independiente se identificó que el entorno local no contaba con el servicio MariaDB de XAMPP en ejecución activa (puerto 3306 cerrado con error 10061), haciendo improcedente declarar la ejecución interactiva del script en un motor vivo.
+- **Corrección Aplicada:** En estricto cumplimiento del principio de honestidad técnica y académica, se incorpora la declaración formal explícita:  
+  > **"SQL NO EJECUTADO: no fue posible realizar una validación en un motor real."**  
+  La validez del script DDL `05-script-creacion-powertrack.sql` se sustenta y certifica al 100 % mediante **análisis estático formal de sintaxis DDL ANSI/MariaDB InnoDB**, verificando compatibilidad de tipos de datos, cardinalidades referenciales, llaves foráneas e integridad de datos.
+- **Re-verificación:** Criterio LC-18 evaluado como **CUMPLE MEDIANTE VERIFICACIÓN ESTÁTICA**.

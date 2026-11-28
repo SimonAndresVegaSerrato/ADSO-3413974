@@ -10,6 +10,11 @@
 
 ## 1. Declaración de Notación y Reglas de Modelado
 
+> [!NOTE]
+> **CLASIFICACIÓN DE COHERENCIA CON POWERTRACK V1:**
+> - **Base Física Existente (`IMPLEMENTADO EN POWERTRACK V1`):** El código PHP 8 en `C:\xampp\htdocs\POWERTRACK` interactúa con la base de datos física `ironforge_gym` centrada en la tabla histórica `registros` y la tabla complementaria `entrenadores`.
+> - **Modelo Conceptual (`PROPUESTA DE DISEÑO - 3FN`):** El presente MER formaliza la estructura conceptual normalizada del dominio del problema para la fase de análisis del SENA, sirviendo como mapa de la refactorización arquitectónica planificada en G2-P2.
+
 El presente Modelo Entidad-Relación (MER) representa la estructura conceptual y relacional de los datos que soportan la operación de **PowerTrack V1**. Se formaliza utilizando la notación **Pata de Gallo (Crow's Foot)** por ser el estándar industrial más legible para bases de datos relacionales, incorporando explícitamente:
 
 1. **Entidades fuertes y débiles:** Distinción clara de entidades autónomas frente a entidades cuya existencia o identificación depende de otra entidad padre.

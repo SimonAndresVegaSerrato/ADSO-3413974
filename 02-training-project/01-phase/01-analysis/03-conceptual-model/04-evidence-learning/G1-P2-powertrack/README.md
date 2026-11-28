@@ -67,7 +67,18 @@
 
 ---
 
-## 6. Declaración de Autoría
+## 6. Historial de Commits en el Repositorio
+
+| Hash Git | Fecha | Mensaje Convencional del Commit |
+|:---:|:---:|---|
+| `c6a8545` | 23/11/2026 | `feat(g1-p1): add analysis plan, characterization, and use case model for PowerTrack V1` |
+| `57c7ec2` | 25/11/2026 | `feat(g1-p2): add analysis model, domain classes, MER, and verification checklist for PowerTrack V1` |
+| `1587a69` | 26/11/2026 | `feat(g2-p1): add architecture design, OOP class diagram, and components view for PowerTrack V1` |
+| `4200ff0` | 27/11/2026 | `feat(g2-p2): add relational data model, normalization evidence, SQL script, and security policies for PowerTrack V1` |
+
+---
+
+## 7. Declaración de Autoría
 
 - [x] Declaro que el ajuste y lo construido nuevo en esta carpeta es **mi trabajo individual**.
 - [x] Declaro que lo que tomé de mi proyecto del año o de otras fuentes está identificado en la sección 2.
@@ -77,7 +88,7 @@ Firma: `simonvega09` — Noviembre de 2026.
 
 ---
 
-## 7. Uso de Inteligencia Artificial
+## 8. Uso de Inteligencia Artificial
 
 | Herramienta | Para qué la usé | Qué verifiqué o corregí yo |
 |---|---|---|
@@ -85,7 +96,7 @@ Firma: `simonvega09` — Noviembre de 2026.
 
 ---
 
-## 8. Autocontrol antes del Push
+## 9. Autocontrol antes del Push
 
 - [x] Todos los artefactos obligatorios existen y cumplen los mínimos exigidos en `Rubricas_G1.md` (Sección 5).
 - [x] Se garantiza la separación estricta entre el sistema V1 y las propuestas de V2.

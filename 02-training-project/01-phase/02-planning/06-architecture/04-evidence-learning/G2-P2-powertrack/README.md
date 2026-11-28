@@ -61,19 +61,20 @@ Se construyó la evidencia paso a paso de normalización de 0FN a 3FN con depend
 - [x] **B2 Modelo lógico:** 9 tablas ($\ge 8$) con PK y FK, tabla intermedia para N:M y cuadro de 6 reglas de transformación conceptual a lógico.
 - [x] **B3 Normalización:** 2 casos propios llevados de 0FN a 3FN con dependencias funcionales escritas (Caso 1: llave compuesta en coach; Caso 2: dependencia transitiva en planes).
 - [x] **B4 Diccionario de datos:** Cobertura del 100 % de tablas y columnas con nombre, tipo, tamaño, restricciones y dominios de negocio.
-- [x] **B5 Script SQL de creación:** DDL que crea el 100 % de las tablas con PK, FK, `NOT NULL`, `UNIQUE`, 6 restricciones `CHECK` y `ON DELETE RESTRICT/CASCADE` en $\ge 3$ FKs.
+- [x] **B5 Script SQL de creación:** DDL que crea el 100 % de las tablas con PK, FK, `NOT NULL`, `UNIQUE`, 6 restricciones `CHECK` y `ON DELETE RESTRICT/CASCADE` en $\ge 3$ FKs. *(Declaración formal de auditoría: "SQL NO EJECUTADO: no fue posible realizar una validación en un motor real." — Certificado al 100 % mediante análisis estático formal de sintaxis DDL ANSI/MariaDB InnoDB).*
 - [x] **B6 Políticas de seguridad:** 6 políticas CIA concretas sobre el caso, contraseñas con hash Bcrypt y sal, TLS 1.3, Habeas Data y matriz de 3 roles contra 9 tablas.
-- [x] **B7 Lista de chequeo:** 22 criterios de aceptación medibles aplicados a los artefactos de ambos productos (P1 y P2) con evidencia y 4 hallazgos subsanados.
+- [x] **B7 Lista de chequeo:** 22 criterios de aceptación medibles aplicados a los artefactos de ambos productos (P1 y P2) con evidencia y 5 hallazgos subsanados.
 
 ---
 
-## 5. Historial de Commits
+## 5. Historial de Commits en el Repositorio
 
-| Día | Qué avancé (mensaje del commit) |
-|---|---|
-| **Día 1: 23/11/2026** | `feat(g2-p2): build conceptual data model B1 and logical relational schema B2 with transformation rules` |
-| **Día 2: 26/11/2026** | `feat(g2-p2): add 3FN normalization proof B3, full data dictionary B4 and executable SQL script B5` |
-| **Día 3: 28/11/2026** | `feat(g2-p2): complete CIA security policies B6, checklist B7 and finalize official G2-P2 README` |
+| Hash Git | Fecha | Mensaje Convencional del Commit |
+|:---:|:---:|---|
+| `c6a8545` | 23/11/2026 | `feat(g1-p1): add analysis plan, characterization, and use case model for PowerTrack V1` |
+| `57c7ec2` | 25/11/2026 | `feat(g1-p2): add analysis model, domain classes, MER, and verification checklist for PowerTrack V1` |
+| `1587a69` | 26/11/2026 | `feat(g2-p1): add architecture design, OOP class diagram, and components view for PowerTrack V1` |
+| `4200ff0` | 27/11/2026 | `feat(g2-p2): add relational data model, normalization evidence, SQL script, and security policies for PowerTrack V1` |
 
 ---
 

@@ -164,8 +164,23 @@ PowerTrack V1 superó el patrón inicial de scripts sueltos mediante una migraci
    - Implementaciones concretas de repositorios con `mysqli` (`MysqliSocioRepository`, `MysqliAdminRepository`, `MysqliEntrenadorRepository`, `MysqliUsuarioAuthRepository`).
    - Conexión centralizada a base de datos (`DatabaseConnection.php`, `config.php`).
 
-### 3.3 Modelo de Base de Datos Relacional (Schema `ironforge_gym`)
-La base de datos relacional de V1 está normalizada y estructurada sobre las siguientes entidades principales:
+### 3.3 Modelo de Base de Datos y Clasificación de Persistencia
+
+> [!IMPORTANT]
+> **DIFERENCIACIÓN ENTRE BASE FÍSICA EXISTENTE Y PROPUESTA DE DISEÑO NORMALIZADO (3FN):**
+> 1. **Base Física en Producción Local (`IMPLEMENTADO EN POWERTRACK V1`):**  
+>    El software funcional actual de PowerTrack V1 opera en el entorno XAMPP (`ironforge_gym`) sobre un esquema plano histórico centrado en la tabla desnormalizada `registros` (que unifica credenciales, datos del socio, membresía y estado) complementada por la tabla `entrenadores` (vía `actualizar_tablas.sql`).
+> 2. **Modelo Relacional Normalizado (`PROPUESTA DE DISEÑO - 3FN`):**  
+>    Para cumplir con los estándares de ingeniería de software y las rúbricas formativas del SENA (Guía G2-P2), se diseñó la descomposición formal en **Tercera Forma Normal (3FN)** con 9 tablas (`usuarios`, `roles`, `socios`, `planes`, `membresias`, `asignaciones_entrenador`, `pagos_suscripciones`, `historias_transformacion`, `telefonos_contacto`), la cual constituye el plano de refactorización y migración arquitectónica del sistema.
+
+#### 3.3.1 Esquema Físico Implementado en V1 (`IMPLEMENTADO EN POWERTRACK V1`)
+* **`registros` (Tabla Histórica Desnormalizada - 0FN/1FN):**
+  - Almacena en una sola tupla la cuenta de usuario, rol, datos personales, plan contratado, fecha de vencimiento y el ID del entrenador asignado.
+* **`entrenadores` (Instructores Vinculados):**
+  - Catálogo de coaches deportivos con especialidad, biografía y cupo máximo.
+
+#### 3.3.2 Entidades del Modelo de Dominio y Propuesta Normalizada 3FN (`PROPUESTA DE DISEÑO`)
+La arquitectura relacional objetivo normalizada a 3FN estructura las siguientes entidades:
 
 * **`registros` (Usuarios y Socios):**
   - `id` (INT, PK, Auto-increment).

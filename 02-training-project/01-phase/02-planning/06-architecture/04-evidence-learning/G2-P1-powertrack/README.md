@@ -68,13 +68,14 @@ Se diseñó desde cero la vista de componentes en UML 2.5 con interfaces provist
 
 ---
 
-## 5. Historial de Commits
+## 5. Historial de Commits en el Repositorio
 
-| Día | Qué avancé (mensaje del commit) |
-|---|---|
-| **Día 1: 22/11/2026** | `feat(g2-p1): formalize platform spec A1 and OOP design class diagram A2 with GoF patterns` |
-| **Día 2: 26/11/2026** | `feat(g2-p1): add 5-layer modular architecture A4, component view A5 and deployment view A6` |
-| **Día 3: 28/11/2026** | `feat(g2-p1): complete bidirectional traceability matrix A7 and finalize official G2-P1 README` |
+| Hash Git | Fecha | Mensaje Convencional del Commit |
+|:---:|:---:|---|
+| `c6a8545` | 23/11/2026 | `feat(g1-p1): add analysis plan, characterization, and use case model for PowerTrack V1` |
+| `57c7ec2` | 25/11/2026 | `feat(g1-p2): add analysis model, domain classes, MER, and verification checklist for PowerTrack V1` |
+| `1587a69` | 26/11/2026 | `feat(g2-p1): add architecture design, OOP class diagram, and components view for PowerTrack V1` |
+| `4200ff0` | 27/11/2026 | `feat(g2-p2): add relational data model, normalization evidence, SQL script, and security policies for PowerTrack V1` |
 
 ---
 

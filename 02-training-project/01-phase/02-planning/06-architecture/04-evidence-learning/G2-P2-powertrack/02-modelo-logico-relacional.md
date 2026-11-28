@@ -10,6 +10,11 @@
 
 ## 1. Cuadro de Reglas de Transformación Conceptual $\rightarrow$ Lógico
 
+> [!IMPORTANT]
+> **CLASIFICACIÓN DE COHERENCIA Y EVOLUCIÓN ARQUITECTÓNICA:**
+> - **Base de Datos Física Operativa (`IMPLEMENTADO EN POWERTRACK V1`):** El sistema físico en ejecución local interactúa mediante `MysqliSocioRepository` con la tabla histórica `registros` y la tabla `entrenadores`.
+> - **Modelo Lógico Normalizado (`PROPUESTA DE DISEÑO - 3FN`):** El modelo relacional de 9 tablas aquí presentado constituye la **propuesta de diseño formalizada en 3FN** exigida por la Guía G2-P2 del SENA para erradicar redundancias y desacoplar responsabilidades.
+
 La transición del Modelo Conceptual (B1) al Modelo Lógico Relacional (B2) se realiza aplicando rigurosamente la teoría de bases de datos relacionales de Codd, garantizando integridad referencial y ausencia de anomalías de modificación:
 
 | # | Regla Teórica de Transformación | Caso Específico en PowerTrack V1 | Resultado en el Modelo Lógico Relacional |
