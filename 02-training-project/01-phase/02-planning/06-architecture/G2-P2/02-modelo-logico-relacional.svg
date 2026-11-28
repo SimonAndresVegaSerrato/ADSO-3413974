@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 880" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .box { fill: #1e293b; stroke-width: 2; rx: 6; }
+      .b-u { stroke: #0284c7; }
+      .b-s { stroke: #0d9488; }
+      .b-p { stroke: #d97706; }
+      .b-a { stroke: #ea580c; }
+      .b-h { stroke: #a855f7; }
+      .b-pay { stroke: #16a34a; }
+      .b-sec { stroke: #64748b; }
+      .h-u { fill: #0369a1; }
+      .h-s { fill: #0f766e; }
+      .h-p { fill: #b45309; }
+      .h-a { fill: #c2410c; }
+      .h-h { fill: #7e22ce; }
+      .h-pay { fill: #15803d; }
+      .h-sec { fill: #334155; }
+      .title-text { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: bold; text-anchor: middle; }
+      .attr-pk { fill: #facc15; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; }
+      .attr-fk { fill: #38bdf8; font-family: 'Consolas', monospace; font-size: 11px; }
+      .attr-reg { fill: #cbd5e1; font-family: 'Consolas', monospace; font-size: 11px; }
+      .card-text { fill: #38bdf8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: bold; }
+      .line { stroke: #94a3b8; stroke-width: 1.5; }
+      .line-pk { stroke: #0284c7; stroke-width: 2; }
+      .main-title { fill: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: bold; }
+      .sub-title { fill: #94a3b8; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect width="1350" height="880" class="bg"/>
+
+  <text x="40" y="40" class="main-title">PowerTrack V1 — Modelo Lógico Relacional (B2)</text>
+  <text x="40" y="65" class="sub-title">9 Tablas Normalizadas en 3FN · PK / FK Formalizadas · Reglas de Transformación Aplicadas</text>
+
+  <!-- Tabla usuarios -->
+  <g transform="translate(540, 90)">
+    <rect width="270" height="160" class="box b-u"/>
+    <rect width="270" height="26" class="h-u" rx="6"/>
+    <text x="135" y="18" class="title-text">usuarios</text>
+    <text x="12" y="44" class="attr-pk">PK id_usuario : INT [AI]</text>
+    <text x="12" y="62" class="attr-reg">   nombre : VARCHAR(100)</text>
+    <text x="12" y="80" class="attr-reg">UK email : VARCHAR(100)</text>
+    <text x="12" y="98" class="attr-reg">   password_hash : VARCHAR(255)</text>
+    <text x="12" y="116" class="attr-reg">   rol : ENUM('socio','coach','admin')</text>
+    <text x="12" y="134" class="attr-reg">   fecha_registro : DATETIME</text>
+    <text x="12" y="150" class="attr-reg">   activo : BOOLEAN</text>
+  </g>
+
+  <!-- Tabla telefonos_contacto -->
+  <g transform="translate(930, 90)">
+    <rect width="260" height="110" class="box b-sec"/>
+    <rect width="260" height="26" class="h-sec" rx="6"/>
+    <text x="130" y="18" class="title-text">telefonos_contacto [1FN]</text>
+    <text x="12" y="44" class="attr-pk">PK id_telefono : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_usuario : INT (1:N)</text>
+    <text x="12" y="80" class="attr-reg">   numero : VARCHAR(20)</text>
+    <text x="12" y="98" class="attr-reg">   tipo : ENUM('movil','fijo','emerg')</text>
+  </g>
+
+  <!-- Tabla auditoria_accesos -->
+  <g transform="translate(150, 90)">
+    <rect width="260" height="150" class="box b-sec"/>
+    <rect width="260" height="26" class="h-sec" rx="6"/>
+    <text x="130" y="18" class="title-text">auditoria_accesos</text>
+    <text x="12" y="44" class="attr-pk">PK id_auditoria : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_usuario : INT (1:N)</text>
+    <text x="12" y="80" class="attr-reg">   ip_origen : VARCHAR(45)</text>
+    <text x="12" y="98" class="attr-reg">   user_agent : VARCHAR(255)</text>
+    <text x="12" y="116" class="attr-reg">   evento : VARCHAR(50)</text>
+    <text x="12" y="134" class="attr-reg">   fecha_evento : DATETIME</text>
+    <text x="12" y="146" class="attr-reg">   exito : BOOLEAN</text>
+  </g>
+
+  <!-- Tabla socios -->
+  <g transform="translate(150, 310)">
+    <rect width="270" height="175" class="box b-s"/>
+    <rect width="270" height="26" class="h-s" rx="6"/>
+    <text x="135" y="18" class="title-text">socios</text>
+    <text x="12" y="44" class="attr-pk">PK id_socio : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_usuario : INT [UK, 1:1]</text>
+    <text x="12" y="80" class="attr-reg">   telefono_principal : VARCHAR(20)</text>
+    <text x="12" y="98" class="attr-reg">   direccion : VARCHAR(150)</text>
+    <text x="12" y="116" class="attr-reg">   foto_perfil : VARCHAR(255)</text>
+    <text x="12" y="134" class="attr-fk">FK id_plan_actual : INT</text>
+    <text x="12" y="152" class="attr-reg">   fecha_fin_membresia : DATE</text>
+    <text x="12" y="168" class="attr-reg">   estado_membresia : ENUM</text>
+  </g>
+
+  <!-- Tabla entrenadores -->
+  <g transform="translate(930, 310)">
+    <rect width="260" height="160" class="box b-s"/>
+    <rect width="260" height="26" class="h-s" rx="6"/>
+    <text x="130" y="18" class="title-text">entrenadores</text>
+    <text x="12" y="44" class="attr-pk">PK id_entrenador : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_usuario : INT [UK, 1:1]</text>
+    <text x="12" y="80" class="attr-reg">   especialidad : VARCHAR(100)</text>
+    <text x="12" y="98" class="attr-reg">   experiencia_anios : INT</text>
+    <text x="12" y="116" class="attr-reg">   certificaciones : TEXT</text>
+    <text x="12" y="134" class="attr-reg">   biografia : TEXT</text>
+    <text x="12" y="152" class="attr-reg">   disponible : BOOLEAN</text>
+  </g>
+
+  <!-- Tabla planes -->
+  <g transform="translate(150, 580)">
+    <rect width="270" height="155" class="box b-p"/>
+    <rect width="270" height="26" class="h-p" rx="6"/>
+    <text x="135" y="18" class="title-text">planes</text>
+    <text x="12" y="44" class="attr-pk">PK id_plan : INT [AI]</text>
+    <text x="12" y="62" class="attr-reg">UK nombre : VARCHAR(50)</text>
+    <text x="12" y="80" class="attr-reg">   precio : DECIMAL(10,2)</text>
+    <text x="12" y="98" class="attr-reg">   duracion_dias : INT</text>
+    <text x="12" y="116" class="attr-reg">   incluye_coach : BOOLEAN</text>
+    <text x="12" y="134" class="attr-reg">   beneficios : TEXT</text>
+    <text x="12" y="150" class="attr-reg">   activo : BOOLEAN</text>
+  </g>
+
+  <!-- Tabla asignaciones_entrenador -->
+  <g transform="translate(540, 310)">
+    <rect width="280" height="165" class="box b-a"/>
+    <rect width="280" height="26" class="h-a" rx="6"/>
+    <text x="140" y="18" class="title-text">asignaciones_entrenador [N:M]</text>
+    <text x="12" y="44" class="attr-pk">PK id_asignacion : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_socio : INT</text>
+    <text x="12" y="80" class="attr-fk">FK id_entrenador : INT</text>
+    <text x="12" y="98" class="attr-reg">   fecha_asignacion : DATETIME</text>
+    <text x="12" y="116" class="attr-reg">   fecha_finalizacion : DATETIME</text>
+    <text x="12" y="134" class="attr-reg">   estado : ENUM('activa','final')</text>
+    <text x="12" y="152" class="attr-reg">   observaciones : VARCHAR(255)</text>
+  </g>
+
+  <!-- Tabla historias_exito -->
+  <g transform="translate(930, 560)">
+    <rect width="260" height="180" class="box b-h"/>
+    <rect width="260" height="26" class="h-h" rx="6"/>
+    <text x="130" y="18" class="title-text">historias_exito [Débil]</text>
+    <text x="12" y="44" class="attr-pk">PK id_historia : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_socio : INT [CASCADE]</text>
+    <text x="12" y="80" class="attr-reg">   titulo : VARCHAR(120)</text>
+    <text x="12" y="98" class="attr-reg">   descripcion : TEXT</text>
+    <text x="12" y="116" class="attr-reg">   peso_inicial / actual : DEC</text>
+    <text x="12" y="134" class="attr-reg">   foto_antes / despues : STR</text>
+    <text x="12" y="152" class="attr-reg">   visible_publico : BOOL</text>
+    <text x="12" y="168" class="attr-reg">   fecha_creacion : DATETIME</text>
+  </g>
+
+  <!-- Tabla pagos_suscripciones -->
+  <g transform="translate(540, 570)">
+    <rect width="280" height="165" class="box b-pay"/>
+    <rect width="280" height="26" class="h-pay" rx="6"/>
+    <text x="140" y="18" class="title-text">pagos_suscripciones</text>
+    <text x="12" y="44" class="attr-pk">PK id_pago : INT [AI]</text>
+    <text x="12" y="62" class="attr-fk">FK id_socio : INT</text>
+    <text x="12" y="80" class="attr-fk">FK id_plan : INT</text>
+    <text x="12" y="98" class="attr-reg">   monto : DECIMAL(10,2)</text>
+    <text x="12" y="116" class="attr-reg">   metodo_pago : ENUM</text>
+    <text x="12" y="134" class="attr-reg">UK referencia_transaccion : STR</text>
+    <text x="12" y="152" class="attr-reg">   fecha_pago : DATETIME</text>
+  </g>
+
+  <!-- Lineas de Relacion con etiquetas FK -->
+  <line x1="540" y1="180" x2="285" y2="180" class="line-pk"/>
+  <line x1="285" y1="180" x2="285" y2="310" class="line-pk"/>
+  <text x="300" y="200" class="card-text">FK: id_usuario (1:1 UNIQUE)</text>
+
+  <line x1="810" y1="180" x2="1060" y2="180" class="line-pk"/>
+  <line x1="1060" y1="180" x2="1060" y2="310" class="line-pk"/>
+  <text x="910" y="200" class="card-text">FK: id_usuario (1:1 UNIQUE)</text>
+
+  <line x1="420" y1="390" x2="540" y2="390" stroke="#ea580c" stroke-width="2"/>
+  <text x="435" y="380" class="card-text">FK: id_socio (1:N)</text>
+
+  <line x1="930" y1="390" x2="820" y2="390" stroke="#ea580c" stroke-width="2"/>
+  <text x="835" y="380" class="card-text">FK: id_entrenador (1:N)</text>
+
+  <line x1="285" y1="580" x2="285" y2="485" stroke="#d97706" stroke-width="2"/>
+  <text x="295" y="530" class="card-text">FK: id_plan_actual (1:N)</text>
+
+  <line x1="420" y1="460" x2="540" y2="620" stroke="#16a34a" stroke-width="2"/>
+  <text x="430" y="540" class="card-text">FK: id_socio</text>
+
+  <line x1="420" y1="650" x2="540" y2="650" stroke="#16a34a" stroke-width="2"/>
+  <text x="430" y="640" class="card-text">FK: id_plan</text>
+
+  <path d="M 420 470 L 500 470 L 500 660 L 930 660" fill="none" stroke="#a855f7" stroke-width="2"/>
+  <text x="430" y="485" class="card-text">FK: id_socio [ON DELETE CASCADE]</text>
+
+</svg>
