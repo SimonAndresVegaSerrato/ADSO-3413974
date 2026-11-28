@@ -10,6 +10,11 @@
 
 ## 1. Estándar de Nombrado Declarado
 
+> [!NOTE]
+> **CLASIFICACIÓN DE COHERENCIA CON POWERTRACK V1:**
+> - **Base de Datos Operativa (`IMPLEMENTADO EN POWERTRACK V1`):** El código PHP en producción local utiliza la tabla desnormalizada `registros` y la tabla complementaria `entrenadores` (`POWERTRACK.sql`).
+> - **Diccionario de Diseño Normalizado (`PROPUESTA DE DISEÑO - 3FN`):** El presente diccionario documenta las 9 tablas en Tercera Forma Normal (3FN) diseñadas en G2-P2 para la arquitectura objetivo del software, eliminando dependencias transitivas y anomalías de actualización.
+
 Para garantizar legibilidad, coherencia y cumplimiento de buenas prácticas en la base de datos relacional `ironforge_gym`, se adopta formalmente el siguiente estándar:
 
 1. **Nombres de Tablas:** Sustantivos en plural, minúsculas, usando `snake_case` (p. ej., `usuarios`, `socios`, `entrenadores`, `planes`, `asignaciones_entrenador`).

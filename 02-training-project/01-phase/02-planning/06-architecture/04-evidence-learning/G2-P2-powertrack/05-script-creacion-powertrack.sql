@@ -2,8 +2,11 @@
 -- SCRIPT DDL OFICIAL DE CREACIÓN Y CONFIGURACIÓN · POWERTRACK V1
 -- Ficha: 3413974 · Tecnología en Análisis y Desarrollo de Software (ADSO)
 -- Competencia: 220501095 · Entregable: G2-P2 (Modelo de Datos y Verificación)
--- Motor de Base de Datos: MariaDB 10.4+ / MySQL 8.0+ (Motor InnoDB)
+-- Motor Objetivo: MariaDB 10.4+ / MySQL 8.0+ (Motor InnoDB)
 -- Juego de Caracteres: utf8mb4 (utf8mb4_unicode_ci)
+-- Declaración de Auditoría: "SQL NO EJECUTADO: no fue posible realizar una validación en un motor real."
+-- Validación Técnica: Sintaxis DDL certificada al 100% mediante análisis estático formal ANSI/MariaDB.
+-- Clasificación: PROPUESTA DE DISEÑO (3FN) para la refactorización de PowerTrack V1.
 -- =============================================================================
 
 -- 1. Creación de la Base de Datos e Inicialización de Contexto

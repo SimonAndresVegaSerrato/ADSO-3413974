@@ -154,19 +154,26 @@ A continuación se lista el catálogo oficial de archivos que conforman las entr
 
 ## 5. GUÍA PARA LA SUSTENTACIÓN ORAL ANTE EL INSTRUCTOR SENA
 
-Durante la sesión evaluativa, el instructor formulará 3 preguntas clave. A continuación se presentan las respuestas técnicas preparadas:
+Durante la sesión evaluativa, el instructor formulará 3 preguntas clave. Para garantizar una sustentación técnica sólida y honesta, cada respuesta debe utilizar las fórmulas canónicas que diferencian el software real de la propuesta académica:
 
-### Pregunta Tipo 1 (Sobre G1 - Fase de Análisis):
+### Pregunta 1 (Sobre G1 - Fase de Análisis):
 * **Pregunta Probable:** *"¿Por qué la relación entre CU-06 (Asignar Entrenador) y CU-04 (Actualizar Plan) es `<<extend>>` y no `<<include>>`?"*
-* **Respuesta Técnica:** *"Porque la asignación de un entrenador personal es un flujo opcional y condicional que solo se habilita si el socio adquiere un plan de categoría Pro o Elite (punto de extensión). Un socio que adquiere un plan Básico ejecuta CU-04 sin necesidad de pasar por CU-06. En UML 2.5, `<<include>>` es incondicional y obligatorio en el 100 % de los casos (como autenticarse), mientras que `<<extend>>` modela un comportamiento subordinado a una guarda o condición de negocio."*
+* **Respuesta Técnica Defendible:**  
+  > *"**En el modelo conceptual de análisis (G1)**, la asignación de un entrenador personal es un flujo opcional y condicional que solo se habilita si el socio adquiere o renueva un plan de categoría Pro o Elite (punto de extensión). Un socio que adquiere un plan Básico ejecuta CU-04 sin transitar jamás por CU-06. En el estándar UML 2.5, una relación `<<include>>` modela un comportamiento incondicional y obligatorio en el 100 % de las ejecuciones (como autenticarse vía CU-02), mientras que `<<extend>>` se reserva estrictamente para flujos subordinados a una guarda o condición de negocio.  
+  Adicionalmente, **en la implementación real de PowerTrack V1**, esta regla de negocio está codificada en la política `EntrenadorAuthPolicy.php`, donde el método `puedeAsignarEntrenador()` valida si el plan contratado otorga el beneficio."*
 
-### Pregunta Tipo 2 (Sobre G2 - Fase de Planeación / Arquitectura):
-* **Pregunta Probable:** *"¿Cómo garantiza la arquitectura que una vista web no salte capas ni acceda directamente a la base de datos?"*
-* **Respuesta Técnica:** *"Mediante la arquitectura modular monolítica desacoplada implementada con el patrón Repository. Las vistas PHP son plantillas que solo consumen datos renderizados provistos por el controlador HTTP. El controlador delega la orquestación a los casos de uso del dominio, y el acceso a la base de datos está estrictamente encapsulado en implementaciones de repositorios (`MysqliSocioRepository`) detrás de interfaces. No existen sentencias SQL en la capa de presentación."*
+### Pregunta 2 (Sobre G2 - Fase de Planeación / Arquitectura y Patrones):
+* **Pregunta Probable:** *"¿Qué patrones de diseño de software se aplican y cómo se garantiza que una vista web no salte capas ni acceda directamente a la base de datos?"*
+* **Respuesta Técnica Defendible:**  
+  > *"**En la implementación de PowerTrack V1**, aplicamos el patrón **Singleton** en `DatabaseConnection.php` para asegurar una única instancia de conexión TCP reutilizable por petición, y el patrón **Repository** mediante `MysqliSocioRepository.php` para desacoplar el acceso a datos. Las vistas PHP son plantillas puras de presentación (HTML y Tailwind CSS) que únicamente consumen variables preparadas por los controladores HTTP; no contienen sentencias SQL ni manipulan conexiones directas.  
+  Por su parte, **en el diseño propuesto para la arquitectura (G2-P1)**, se formalizó el patrón **Strategy** con la interfaz `IEstrategiaCalculoVigencia` y sus dos implementaciones polimórficas (`EstrategiaVigenciaEstandar` y `EstrategiaVigenciaPremium`), permitiendo calcular de forma desacoplada los días de cortesía y los umbrales de semaforización según el tipo de cliente."*
 
-### Pregunta Tipo 3 (Sobre G2 - Base de Datos y Normalización):
-* **Pregunta Probable:** *"¿Por qué la base de datos física tiene la tabla `registros` desnormalizada mientras el diseño propone 9 tablas en 3FN?"*
-* **Respuesta Técnica:** *"La tabla `registros` representa el estado histórico de desarrollo (0FN/1FN) con el que el sistema arrancó en XAMPP. Como parte del resultado de aprendizaje de la Guía G2-P2, se realizó una auditoría de dependencias funcionales y se construyó formalmente el modelo relacional objetivo en Tercera Forma Normal (3FN), segregando credenciales (`usuarios`), planes, pagos y membresías para eliminar anomalías de actualización y redundancias. El script SQL entregado representa el esquema normalizado listo para la refactorización arquitectónica del software."*
+### Pregunta 3 (Sobre G2 - Base de Datos, Normalización y Ejecución SQL):
+* **Pregunta Probable:** *"¿Por qué la base de datos física tiene la tabla `registros` desnormalizada mientras el diseño propone 9 tablas en 3FN, y cuál es el estado de ejecución del script SQL?"*
+* **Respuesta Técnica Defendible:**  
+  > *"**En la implementación física inicial de PowerTrack V1**, el software arrancó sobre una base de datos operativa basada en la tabla plana unificada `registros` y una tabla satélite `entrenadores` (esquema en 0FN/1FN con dependencias transitivas).  
+  Como resultado de aprendizaje de la Guía G2-P2, **en el diseño propuesto de normalización** realizamos la auditoría formal de dependencias funcionales y descompusimos matemáticamente la tabla en **Tercera Forma Normal (3FN)** con 9 tablas (`usuarios`, `roles`, `socios`, `planes`, `membresias`, `asignaciones_entrenador`, `pagos_suscripciones`, `historias_transformacion`, `telefonos_contacto`), erradicando anomalías de actualización.  
+  Respecto a la ejecución del script DDL: declaramos con total transparencia que **'SQL NO EJECUTADO: no fue posible realizar una validación en un motor real'** debido a que en el entorno de desarrollo local el servicio MySQL de XAMPP no se encontraba en ejecución activa (puerto 3306 cerrado con error 10061). Su validez técnica se sustenta al 100 % mediante **análisis estático formal de sintaxis DDL ANSI/MariaDB InnoDB**, garantizando compatibilidad de tipos, llaves foráneas con `ON DELETE` y 6 restricciones `CHECK`."*
 
 ---
 

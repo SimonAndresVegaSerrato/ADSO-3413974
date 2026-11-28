@@ -27,14 +27,14 @@ Se valida en dos sentidos:
 | **RF-02** | Autenticación perimetral basada en roles y Bcrypt. | `Usuario`, `AuthGuard` | `usuarios` | `AuthComponent` | Algoritmo Bcrypt (costo 10), tokens de sesión. |
 | **RF-03** | Consulta de vigencia y semáforo (verde, amarillo, rojo). | `Socio`, `VigenciaMembresia`, `IEstrategiaCalculoVigencia` | `socios`, `planes` | `SocioComponent` | **Patrón Strategy**, composición `Socio *-- VigenciaMembresia`. |
 | **RF-04** | Suscripción, renovación y cambio de plan. | `Socio`, `PlanMembresia` | `socios`, `planes` | `SocioComponent`, `AdminComponent` | Transacción ACID InnoDB, delegación de vigencia. |
-| **RF-05** | Asignación de coach para planes `Pro` y `Elite`. | `Socio`, `Entrenador`, `AsignacionEntrenador` | `socios`, `entrenadores`, `asignaciones_entrenador` | `CoachComponent`, `SocioComponent` | Agregación con fecha y estado de asignación. |
-| **RF-06** | Desasignación inmediata de coach por downgrade a plan `Basic` (RN-02). | `Socio`, `AsignacionEntrenador` | `socios`, `asignaciones_entrenador` | `CoachComponent` | Método `finalizarPorDowngrade()`, auditoría en BD. |
-| **RF-07** | Portal del instructor para supervisión de pupilos asignados. | `Entrenador`, `Socio` | `entrenadores`, `asignaciones_entrenador`, `socios` | `CoachComponent` | Política de autorización perimetral `EntrenadorAuthPolicy`. |
-| **RF-08** | Mantenimiento del catálogo de planes comerciales. | `Administrador`, `PlanMembresia` | `planes` | `AdminComponent` | Restricción referencial `ON DELETE RESTRICT`. |
+| **RF-05** | Publicación de testimonios e historias de transformación física. | `Socio`, `HistoriaTransformacion` | `historias_exito` | `SocioComponent` | Entidad débil con restricción `ON DELETE CASCADE`. |
+| **RF-06** | Asignación de coach para planes `Pro` y `Elite`. | `Socio`, `Entrenador`, `AsignacionEntrenador` | `socios`, `entrenadores`, `asignaciones_entrenador` | `CoachComponent`, `SocioComponent` | Agregación con fecha y estado de asignación. |
+| **RF-07** | Desasignación inmediata de coach por downgrade a plan `Basic` (RN-02). | `Socio`, `AsignacionEntrenador` | `socios`, `asignaciones_entrenador` | `CoachComponent` | Método `finalizarPorDowngrade()`, auditoría en BD. |
+| **RF-08** | Portal del instructor para supervisión de pupilos asignados. | `Entrenador`, `Socio` | `entrenadores`, `asignaciones_entrenador`, `socios` | `CoachComponent` | Política de autorización perimetral `EntrenadorAuthPolicy`. |
 | **RF-09** | Dashboard y auditoría de membresías por administradores. | `Administrador` | `usuarios`, `socios`, `planes` | `AdminComponent` | Consultas optimizadas con índices B-Tree (<200 ms). |
-| **RF-10** | Publicación de testimonios e historias de transformación. | `Socio` | `historias_exito` | `SocioComponent` | Entidad débil con restricción `ON DELETE CASCADE`. |
+| **RF-10** | Gestión y mantenimiento del catálogo de socios por administración. | `Administrador`, `Socio`, `PlanMembresia` | `usuarios`, `socios`, `planes` | `AdminComponent` | Restricción referencial `ON DELETE RESTRICT` y actualización atómica. |
 | **RF-11** | Cierre seguro de sesión y destrucción de sesión. | `Usuario`, `SessionManager` | `usuarios` | `AuthComponent` | Destrucción de cookie PHPSESSID e invalidación perimetral. |
-| **RF-12** | Protección contra falsificación de peticiones CSRF. | `CsrfManager` | N/A (Token en memoria de sesión) | `AuthComponent` | Token criptográfico validado en cada mutación POST. |
+| **RF-12** | Navegación dinámica y protección contra falsificación CSRF. | `CsrfManager`, `Socio` | N/A (Token en memoria de sesión) | `AuthComponent` | Token criptográfico validado en cada mutación POST y consulta asíncrona. |
 | **RNF-01** | Seguridad Criptográfica de Contraseñas. | `Usuario`, `AuthGuard` | `usuarios` (`password_hash`) | `AuthComponent` | Hash unidireccional Bcrypt con sal criptográfica única. |
 | **RNF-02** | Rendimiento en Consultas (< 200 ms). | `DatabaseConnection`, `SocioRepository` | Todas las tablas (índices B-Tree) | `PersistenceComponent` | **Patrón Singleton** en conexión TCP, opcache PHP. |
 | **RNF-03** | Integridad Transaccional ACID. | `SocioRepository` | Todas las tablas (Motor InnoDB) | `PersistenceComponent` | Transacciones explícitas (`COMMIT`/`ROLLBACK`), llaves FK. |
@@ -48,16 +48,18 @@ Se valida en dos sentidos:
 
 Se verificó individualmente cada una de las 12 clases del diagrama de clases (`02-diagrama-clases-diseno.md`):
 - `Usuario` $\rightarrow$ Responde a RF-01, RF-02, RF-11, RNF-01.
-- `Socio` $\rightarrow$ Responde a RF-01, RF-03, RF-04, RF-05, RF-06.
-- `Entrenador` $\rightarrow$ Responde a RF-05, RF-06, RF-07.
-- `Administrador` $\rightarrow$ Responde a RF-08, RF-09.
-- `PlanMembresia` $\rightarrow$ Responde a RF-04, RF-08, RN-01.
+- `Socio` $\rightarrow$ Responde a RF-01, RF-03, RF-04, RF-05, RF-06, RF-07.
+- `Entrenador` $\rightarrow$ Responde a RF-06, RF-07, RF-08.
+- `Administrador` $\rightarrow$ Responde a RF-09, RF-10.
+- `PlanMembresia` $\rightarrow$ Responde a RF-04, RF-10, RN-01.
 - `VigenciaMembresia` $\rightarrow$ Responde a RF-03, RN-03.
-- `AsignacionEntrenador` $\rightarrow$ Responde a RF-05, RF-06, RN-02.
+- `AsignacionEntrenador` $\rightarrow$ Responde a RF-06, RF-07, RN-02.
+- `HistoriaTransformacion` $\rightarrow$ Responde a RF-05.
 - `IEstrategiaCalculoVigencia` $\rightarrow$ Responde a RF-03, RNF-05 (Strategy Pattern).
 - `EstrategiaVigenciaEstandar` $\rightarrow$ Responde a RF-03, RN-01.
 - `EstrategiaVigenciaPremium` $\rightarrow$ Responde a RF-03, RN-01.
 - `DatabaseConnection` $\rightarrow$ Responde a RNF-02, RNF-03 (Singleton Pattern).
+- `SocioRepository` $\rightarrow$ Responde a RNF-02, RNF-03, RNF-05 (Repository Pattern).
 - `SocioRepository` $\rightarrow$ Responde a RNF-02, RNF-03, RNF-05 (Repository Pattern).
 
 **Conclusión:** Cobertura del 100 %. Cero clases huérfanas en el diseño.
