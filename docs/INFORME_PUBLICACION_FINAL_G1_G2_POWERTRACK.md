@@ -5,7 +5,7 @@
 > **Responsable:** Control de Publicación y Entrega Académica  
 > **Programa:** Tecnólogo en Análisis y Desarrollo de Software (ADSO)  
 > **Ficha:** 3413974  
-> **Aprendiz Titular:** Simón Andrés Vega Serrato (`simonvega09`)  
+> **Aprendiz Titular:** Simón Andrés Vega Serrato (`SimonAndresVegaSerrato`)  
 > **Caso de Estudio Oficial:** PowerTrack V1 (Sistema de Gestión de Gimnasio / IronForge Gym)  
 > **Estado de Publicación en GitHub:** **PUBLICADO Y VERIFICADO AL 100 %**
 
@@ -25,7 +25,7 @@
 En cumplimiento estricto de las directrices académicas y de seguridad, la publicación se dirigió exclusivamente al fork personal del aprendiz, preservando intacto el repositorio original del SENA:
 
 * **Remoto `origin` (Fork Personal de Simón Vega — DESTINO DE PUBLICACIÓN):**  
-  `https://github.com/simonvega09/ADSO-3413974.git`
+  `https://github.com/SimonAndresVegaSerrato/ADSO-3413974.git`
 * **Remoto `upstream` (Repositorio Original de la Ficha SENA — SIN MODIFICAR):**  
   `https://github.com/code-sena/ADSO-3413974.git`
 * **Repositorio de Código del Producto (`C:\xampp\htdocs\POWERTRACK`):**  
@@ -137,7 +137,7 @@ ADSO-3413974/
 
 Cada uno de los 4 archivos `README.md` cumple rigurosamente con la estructura oficial del SENA:
 * **Identificación del Caso:** `POWERTRACK V1 (SIGGS / IronForge Gym)`.
-* **Datos del Aprendiz:** Simón Andrés Vega Serrato (`simonvega09`), Ficha 3413974.
+* **Datos del Aprendiz:** Simón Andrés Vega Serrato (`SimonAndresVegaSerrato`), Ficha 3413974.
 * **Declaración de Reutilización:** Se identifica la base del software PowerTrack V1 en PHP 8.2 y su esquema histórico `registros`.
 * **Declaración de Ajustes y Novedad:** Se detalla la normalización a 3FN, la formalización en 5 capas, los patrones GoF y las políticas de seguridad.
 * **Declaración de Autoría:** Firmada individualmente por el aprendiz.
@@ -148,7 +148,7 @@ Cada uno de los 4 archivos `README.md` cumple rigurosamente con la estructura of
 
 ## 7. COMMITS PUBLICADOS EN EL HISTORIAL
 
-La secuencia de commits publicada en `simonvega09/ADSO-3413974` refleja de manera ordenada el ciclo de vida del software:
+La secuencia de commits publicada en `SimonAndresVegaSerrato/ADSO-3413974` refleja de manera ordenada el ciclo de vida del software:
 
 | Hash | Fecha | Mensaje Convencional del Commit |
 |:---:|:---:|---|
@@ -172,7 +172,7 @@ El comando `git push origin main` se ejecutó exitosamente:
 
 ```text
 $ git push origin main
-To https://github.com/simonvega09/ADSO-3413974.git
+To https://github.com/SimonAndresVegaSerrato/ADSO-3413974.git
    5eaddbb..7da9ccc  main -> main
 Done. Code: 0
 ```
@@ -184,14 +184,14 @@ Done. Code: 0
 Se verificó el estado en vivo contra la API de GitHub mediante GitHub CLI (`gh api`):
 
 * **Endpoint de Commits:**  
-  `gh api repos/simonvega09/ADSO-3413974/commits/main`  
+  `gh api repos/SimonAndresVegaSerrato/ADSO-3413974/commits/main`  
   *SHA comprobado:* `7da9cccf9c242a99a571a73a7afcf3eae5535c74`  
   *Mensaje:* `chore(sync): synchronize local deliverables with remote fork origin/main`
 * **Carpetas de Evidencias en G1:**  
-  `gh api repos/simonvega09/ADSO-3413974/contents/02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning`  
+  `gh api repos/SimonAndresVegaSerrato/ADSO-3413974/contents/02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning`  
   *Respuesta:* `G1-P1-powertrack`, `G1-P2-powertrack` (Visibles).
 * **Carpetas de Evidencias en G2:**  
-  `gh api repos/simonvega09/ADSO-3413974/contents/02-training-project/01-phase/02-planning/06-architecture/04-evidence-learning`  
+  `gh api repos/SimonAndresVegaSerrato/ADSO-3413974/contents/02-training-project/01-phase/02-planning/06-architecture/04-evidence-learning`  
   *Respuesta:* `G2-P1-powertrack`, `G2-P2-powertrack` (Visibles).
 * **Carpeta de Documentación y Reportes (`docs/`):**  
   *Respuesta:* `AUDITORIA_INDEPENDIENTE...`, `CHECKLIST_FINAL...`, `POWERTRACK_V1_FUENTE_DE_VERDAD.md`, `VALIDACION_PREENTREGA...`, `VERIFICACION_FINAL...` (Todos visibles).
@@ -220,11 +220,11 @@ Se verificó el estado en vivo contra la API de GitHub mediante GitHub CLI (`gh 
 Conforme a las instrucciones del documento oficial `Instrucciones_Guias_G1_G2_G3.pdf`:
 
 * **LO QUE QUEDA VERIFICADO (100 % COMPLETADO):**  
-  La publicación completa del código, modelos, diagramas y READMEs en el repositorio GitHub oficial del aprendiz (`https://github.com/simonvega09/ADSO-3413974`).
+  La publicación completa del código, modelos, diagramas y READMEs en el repositorio GitHub oficial del aprendiz (`https://github.com/SimonAndresVegaSerrato/ADSO-3413974`).
 * **LO QUE QUEDA PENDIENTE PARA EL APRENDIZ (EN PLATAFORMA MOODLE / ZAJUNA):**  
   1. **Pruebas de Conocimiento:** Presentar el cuestionario de preguntas en Moodle/Zajuna según la apertura programada por el instructor.  
   2. **Carga de Enlaces / Archivos:** Si el espacio de la tarea en Moodle/Zajuna solicita la URL del repositorio, suministrar:  
-     `https://github.com/simonvega09/ADSO-3413974`  
+     `https://github.com/SimonAndresVegaSerrato/ADSO-3413974`  
      Si solicita adjuntar los archivos en formato comprimido (.zip), empaquetar las carpetas `G1-P1-powertrack`, `G1-P2-powertrack`, `G2-P1-powertrack` y `G2-P2-powertrack`.
   3. **Sustentación Oral:** Defender las 3 preguntas técnicas el sábado 28 apoyándose en la guía de respuestas del documento [`docs/CHECKLIST_FINAL_ENTREGA_G1_G2.md`](CHECKLIST_FINAL_ENTREGA_G1_G2.md).
 

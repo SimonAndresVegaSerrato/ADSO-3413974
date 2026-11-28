@@ -1,7 +1,7 @@
 # CHECKLIST PERSONAL DE ENTREGA Y SUSTENTACIÓN · GUÍAS G1 Y G2
 ## PROGRAMA ADSO — FICHA 3413974 · PROYECTO: POWERTRACK V1
 
-> **Aprendiz:** Simón Andrés Vega Serrato (`simonvega09`)  
+> **Aprendiz:** Simón Andrés Vega Serrato (`SimonAndresVegaSerrato`)  
 > **Fecha de Sustentación:** Sábado 28 de Noviembre de 2026  
 > **Caso de Estudio Oficial:** PowerTrack V1 (Sistema de Gestión de Gimnasio / IronForge Gym)  
 > **Propósito:** Guía de verificación paso a paso para revisar personalmente cada archivo antes de subir a la plataforma SENA y responder con seguridad las 3 preguntas orales del instructor.
@@ -14,7 +14,7 @@
 [`02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/)
 
 ### Archivos que debes comprobar que existan:
-- [ ] [`README.md`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/README.md) — Completo, con tu usuario `simonvega09`, declaración de autoría, IA y tabla con el hash `c6a8545`.
+- [ ] [`README.md`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/README.md) — Completo, con tu usuario `SimonAndresVegaSerrato`, declaración de autoría, IA y tabla con el hash `c6a8545`.
 - [ ] [`01-caracterizacion-y-metodologia.md`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/01-caracterizacion-y-metodologia.md) — Explica por qué elegiste Scrum y describe PowerTrack V1.
 - [ ] [`02-plan-actividades-analisis.md`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/02-plan-actividades-analisis.md) — Cronograma de 4 fases de análisis con fechas y roles.
 - [ ] [`03-matriz-requisitos-casos-uso.md`](../02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-powertrack/03-matriz-requisitos-casos-uso.md) — Matriz de 12 Requisitos Funcionales (RF-01 a RF-12) mapeados a los 10 Casos de Uso (CU-01 a CU-10).
@@ -104,7 +104,7 @@
 ## 5. PASOS FINALES ANTES DE ENTREGAR
 
 - [ ] **Abrir los diagramas SVG en tu navegador:** Haz doble clic en cada uno de los 8 archivos `.svg` para comprobar que se ven correctamente.
-- [ ] **Revisar los 4 README:** Confirma que tu usuario (`simonvega09`) y tu firma estén en los 4 archivos.
+- [ ] **Revisar los 4 README:** Confirma que tu usuario (`SimonAndresVegaSerrato`) y tu firma estén en los 4 archivos.
 - [ ] **Verificar Git local:** Abre la terminal de PowerShell en `scratch/ADSO-3413974` y corre `git status`. Debe salir: `nothing to commit, working tree clean`.
 - [ ] **Subir a la plataforma SENA:**  
   * Si te piden enlace de GitHub: Sube tus cambios al remoto (`git push origin main`) y copia la URL de cada carpeta README.  

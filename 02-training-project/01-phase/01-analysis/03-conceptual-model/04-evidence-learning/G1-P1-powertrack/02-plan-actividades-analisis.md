@@ -3,7 +3,7 @@
 > **Guía 1 · Producto 1 (G1-P1) · Artefacto (c)**  
 > **Programa:** Análisis y Desarrollo de Software (ADSO) · Ficha 3413974  
 > **Proyecto:** POWERTRACK V1 (SIGGS / IronForge Gym)  
-> **Autor:** Simón Andrés Vega Serrato (GitHub: `simonvega09`)  
+> **Autor:** Simón Andrés Vega Serrato (GitHub: `SimonAndresVegaSerrato`)  
 > **Criterio Rúbrica:** C2 (RAP 592375 · Peso 20 %)
 
 ---

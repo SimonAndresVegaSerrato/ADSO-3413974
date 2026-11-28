@@ -3,7 +3,7 @@
 > **Documento Maestro de Contexto del Proyecto de Software**  
 > **Programa:** Tecnología en Análisis y Desarrollo de Software (ADSO) — Ficha 3413974  
 > **Centro:** Centro de la Industria, la Empresa y los Servicios (CIES) — Regional Huila / Norte de Santander  
-> **Autor / Aprendiz:** Simón Andrés Vega Serrato (GitHub: `simonvega09`)  
+> **Autor / Aprendiz:** Simón Andrés Vega Serrato (GitHub: `SimonAndresVegaSerrato`)  
 > **Versión del Sistema:** V1.0 (Versión 1 Oficial de Producción Académica)  
 > **Fecha de Consolidación:** Noviembre de 2026  
 > **Ubicación Base del Código y Documentación:** `C:\xampp\htdocs\POWERTRACK` y repositorio `ADSO-3413974`

@@ -13,11 +13,11 @@
 | Campo | Valor |
 |---|---|
 | **Producto** | P2 (Modelo de datos y verificación) |
-| **Usuario de GitHub del autor** | `simonvega09` |
+| **Usuario de GitHub del autor** | `SimonAndresVegaSerrato` |
 | **Ficha** | 3413974 |
 | **Caso elegido (nombre del proyecto)** | POWERTRACK V1 — Sistema Integral de Gestión de Gimnasio (SIGGS / IronForge Gym) |
 | **Enlace al informe de análisis o SRS del caso** | [`02-training-project/01-phase/01-analysis/03-conceptual-model/04-evidence-learning/G1-P2-powertrack/07-informe-analisis.md`](../../01-analysis/03-conceptual-model/04-evidence-learning/G1-P2-powertrack/07-informe-analisis.md) |
-| **Cuenta de GitHub con la que haces los commits** | `simonvega09` |
+| **Cuenta de GitHub con la que haces los commits** | `SimonAndresVegaSerrato` |
 
 ---
 

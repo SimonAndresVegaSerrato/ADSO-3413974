@@ -54,7 +54,7 @@ La presente ficha interpreta los resultados del informe de análisis conceptual 
 
 1. **Presupuesto e Infraestructura:** Desarrollo orientado a despliegue en servidor on-premise o VPS de bajo costo bajo pila LAMP/XAMPP (Apache, MariaDB, PHP).
 2. **Entorno de Ejecución:** Servidor local XAMPP (`C:\xampp\htdocs\POWERTRACK`) con PHP 8.2+ y MariaDB 10.4+.
-3. **Equipo de Trabajo:** Proyecto desarrollado y documentado de forma individual por el aprendiz Simón Andrés Vega Serrato (`simonvega09`).
+3. **Equipo de Trabajo:** Proyecto desarrollado y documentado de forma individual por el aprendiz Simón Andrés Vega Serrato (`SimonAndresVegaSerrato`).
 4. **Ventana de Entrega Académica:** Sábado 28 de noviembre de 2026, 6:00 a. m.
 
 ---

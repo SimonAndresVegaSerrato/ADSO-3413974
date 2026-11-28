@@ -11,7 +11,7 @@
 ## 1. Datos de la Entrega
 
 - **Producto:** P1 — Plan de análisis y casos de uso.
-- **Usuario de GitHub del autor:** `simonvega09`
+- **Usuario de GitHub del autor:** `SimonAndresVegaSerrato`
 - **Caso de estudio:** POWERTRACK V1 — Sistema Integral de Gestión de Gimnasio (SIGGS / IronForge Gym).
 - **Trabajo en equipo del año:** Individual (con retroalimentación del equipo formativo y del instructor técnico de la ficha).
 
@@ -75,7 +75,7 @@
 - [x] Declaro que lo que tomé de mi proyecto del año o de otras fuentes está identificado en la sección 2.
 - [x] Entiendo que el sábado 28 de noviembre de 2026 el instructor me hará **3 preguntas orales** sobre mis productos (una del producto 1, una del producto 2 y una tercera a su elección) y que, si respondo bien menos de 2, el producto sobre el que fallé queda con tope de 50.
 
-Firma: `simonvega09` — Noviembre de 2026.
+Firma: `SimonAndresVegaSerrato` — Noviembre de 2026.
 
 ---
 

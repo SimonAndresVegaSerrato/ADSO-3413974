@@ -4,7 +4,7 @@
 > **Fase:** 01-Análisis · **Actividad:** 03-conceptual-model  
 > **Producto:** G1-P2 — Modelo de análisis y verificación  
 > **Instrumento:** Anexo E de `Plantillas_G1.md` (Informe de Análisis Formal)  
-> **Autor:** Simón Andrés Vega Serrato (`simonvega09`)  
+> **Autor:** Simón Andrés Vega Serrato (`SimonAndresVegaSerrato`)  
 > **Fecha de Emisión:** Noviembre de 2026
 
 ---
