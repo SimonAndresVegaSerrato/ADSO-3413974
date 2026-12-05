@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustentación PowerTrack V1 · G1, G2 y G3 · Ficha 3413974</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    width: min(94vw, 1180px);
+    margin: 0 auto;
+}
+:root {
+    --title-size: clamp(1.75rem, 5vw, 3.8rem);
+    --h2-size: clamp(1.3rem, 3.2vw, 2.35rem);
+    --h3-size: clamp(0.95rem, 2vw, 1.35rem);
+    --body-size: clamp(0.76rem, 1.35vw, 1.05rem);
+    --small-size: clamp(0.66rem, 0.95vw, 0.85rem);
+    --slide-padding: clamp(1rem, 3.5vw, 3rem);
+    --content-gap: clamp(0.5rem, 1.6vw, 1.4rem);
+    --element-gap: clamp(0.3rem, 0.9vw, 0.75rem);
+
+    --bg-deep: #090e1a;
+    --bg-card: rgba(17, 24, 39, 0.84);
+    --bg-card-alt: rgba(30, 41, 59, 0.68);
+    --border: rgba(148, 163, 184, 0.22);
+    --txt: #f1f5f9;
+    --mut: #94a3b8;
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.14);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --amber: #eab308;
+    --amber-soft: rgba(234, 179, 8, 0.14);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.14);
+}
+.card, .container, .content-box {
+    max-width: min(92vw, 1120px);
+    max-height: min(82vh, 700px);
+}
+.feature-list, .bullet-list {
+    gap: clamp(0.35rem, 0.9vh, 0.8rem);
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+}
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.38;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: clamp(0.55rem, 1.3vw, 1rem);
+}
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.7rem, 2.6vw, 1.8rem);
+        --content-gap: clamp(0.35rem, 1.2vw, 0.9rem);
+        --title-size: clamp(1.4rem, 4.2vw, 2.5rem);
+        --h2-size: clamp(1.1rem, 2.8vw, 1.75rem);
+    }
+}
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2vw, 1.2rem);
+        --content-gap: clamp(0.25rem, 0.9vw, 0.65rem);
+        --title-size: clamp(1.15rem, 3.8vw, 2rem);
+        --body-size: clamp(0.7rem, 1.15vw, 0.92rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 1.8vw, 0.9rem);
+        --title-size: clamp(1rem, 3.2vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.4vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.84rem);
+    }
+}
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.35rem, 7vw, 2.4rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+/* ===========================================
+   POWERTRACK THEME & PRESENTATION UI
+   =========================================== */
+* { box-sizing: border-box; }
+body {
+    background: var(--bg-deep);
+    color: var(--txt);
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+}
+.slide {
+    background:
+        radial-gradient(circle at 88% 15%, rgba(34, 197, 94, 0.11), transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.09), transparent 42%),
+        linear-gradient(160deg, #090e1a 0%, #0f172a 55%, #0b1322 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+}
+.slide-content { position: relative; z-index: 2; gap: var(--content-gap); }
+
+.kicker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: var(--small-size);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+.kicker .tag {
+    background: var(--green-soft);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+h1 {
+    font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+    font-size: var(--title-size);
+    letter-spacing: 0.04em;
+    line-height: 1.02;
+    margin: 0;
+    color: #fff;
+}
+h1 em, h2 em { font-style: normal; color: var(--green); }
+h2 {
+    font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+    font-size: var(--h2-size);
+    letter-spacing: 0.04em;
+    line-height: 1.08;
+    margin: 0;
+    color: #fff;
+}
+h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: var(--h3-size);
+    letter-spacing: 0.03em;
+    margin: 0 0 0.35em;
+    color: #fff;
+}
+p.lead {
+    font-size: clamp(0.88rem, 1.65vw, 1.25rem);
+    color: var(--mut);
+    max-width: 66ch;
+    margin: 0;
+    line-height: 1.42;
+}
+.box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(0.7rem, 1.5vw, 1.2rem);
+    backdrop-filter: blur(8px);
+}
+.box.accent-green { border-color: rgba(34, 197, 94, 0.45); background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--bg-card)); }
+.box.accent-cyan { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(56,189,248,0.08), var(--bg-card)); }
+.box.accent-amber { border-color: rgba(234, 179, 8, 0.45); background: linear-gradient(180deg, rgba(234,179,8,0.08), var(--bg-card)); }
+.box.accent-red { border-color: rgba(248, 113, 113, 0.45); background: linear-gradient(180deg, rgba(248,113,113,0.08), var(--bg-card)); }
+
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: clamp(0.45rem, 1.1vw, 0.85rem);
+}
+.kpi {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(0.55rem, 1.1vw, 0.9rem);
+}
+.kpi b {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.35rem, 2.7vw, 2.15rem);
+    letter-spacing: 0.03em;
+    color: var(--green);
+    line-height: 1.05;
+}
+.kpi span { font-size: var(--small-size); color: var(--mut); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.55rem, 1.2vw, 0.95rem); }
+@media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.68rem, 1.1vw, 0.9rem);
+}
+table.tbl th, table.tbl td {
+    padding: clamp(0.28rem, 0.6vh, 0.5rem) clamp(0.4rem, 0.8vw, 0.65rem);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+table.tbl th {
+    color: var(--cyan);
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--small-size);
+    background: rgba(15, 23, 42, 0.7);
+}
+table.tbl tr.hi td { background: rgba(34, 197, 94, 0.11); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code {
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: var(--small-size);
+    font-weight: 600;
+}
+.pill.ok { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.pill.warn { background: var(--amber-soft); color: #fde047; border: 1px solid rgba(234,179,8,0.35); }
+.pill.bad { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248,113,113,0.35); }
+.pill.info { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+
+/* Flow strip */
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.flow .step {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: var(--small-size);
+    font-weight: 600;
+}
+.flow .step.crit { border-color: var(--green); color: #86efac; background: var(--green-soft); }
+.flow .arr { color: var(--mut); font-weight: 700; }
+
+/* HUD Controls */
+.hud {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(9, 14, 26, 0.88);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+}
+.hud button {
+    background: rgba(30, 41, 59, 0.9);
+    color: var(--txt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+.hud button:hover { border-color: var(--green); color: var(--green); }
+.hud .counter { font-variant-numeric: tabular-nums; color: var(--mut); min-width: 56px; text-align: center; }
+
+.progress-top {
+    position: fixed;
+    top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    z-index: 60;
+    transition: width 0.25s ease;
+}
+
+.nav-dots {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.nav-dots button {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+.nav-dots button.active {
+    background: var(--green);
+    border-color: var(--green);
+    transform: scale(1.25);
+}
+
+/* Speaker notes drawer */
+.notes-drawer {
+    position: fixed;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 760px);
+    max-height: 36vh;
+    overflow-y: auto;
+    background: rgba(9, 14, 26, 0.96);
+    border: 1px solid var(--green);
+    border-radius: 14px;
+    padding: 14px 18px;
+    z-index: 55;
+    display: none;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+}
+.notes-drawer.open { display: block; }
+.notes-drawer h4 { margin: 0 0 6px; color: var(--green); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.notes-drawer p { margin: 0; font-size: 14px; line-height: 1.48; color: #e2e8f0; }
+
+/* Reveal animation */
+.slide .anim { opacity: 0; transform: translateY(12px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.slide.visible .anim { opacity: 1; transform: translateY(0); }
+.slide.visible .anim.d1 { transition-delay: 0.08s; }
+.slide.visible .anim.d2 { transition-delay: 0.16s; }
+.slide.visible .anim.d3 { transition-delay: 0.24s; }
+</style>
+</head>
+<body>
+
+<div class="progress-top" id="prog"></div>
+<nav class="nav-dots" id="dots" aria-label="Navegación de diapositivas"></nav>
+
+<aside class="notes-drawer" id="notesBox" aria-live="polite">
+  <h4>Guion para hablar en esta diapositiva (Tecla N para ocultar)</h4>
+  <p id="notesText"></p>
+</aside>
+
+<div class="hud">
+  <button id="prevBtn" title="Anterior (←)">← Ant</button>
+  <span class="counter" id="counter">1 / 12</span>
+  <button id="nextBtn" title="Siguiente (→ o Espacio)">Sig →</button>
+  <button id="notesBtn" title="Ver guion de voz (N)">Guion (N)</button>
+</div>
+
+<!-- SLIDE 1: PORTADA -->
+<section class="slide" data-note="Buenos días. Soy Simón Andrés Vega Serrato, aprendiz de la ficha 3413974. Presento el proyecto PowerTrack V1 para el gimnasio IronForge Gym, integrando todo el recorrido desde el modelo conceptual (G1) y diseño de la solución (G2) hasta la propuesta técnica validada (G3) bajo la Variante B.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">SENA · ADSO · FICHA 3413974</span> <span>SUSTENTACIÓN INTEGRAL G1 · G2 · G3</span></p>
+    <h1 class="anim d1">POWERTRACK <em>V1</em><br>PROPUESTA TÉCNICA Y ARQUITECTURA</h1>
+    <p class="lead anim d2">Sistema Integral de Gestión de Gimnasio (SIGGS / IronForge Gym) — Del modelo conceptual y arquitectura en 5 capas al presupuesto, licenciamiento y validación contractual.</p>
+    <div class="kpi-row anim d3">
+      <div class="kpi"><b>VARIANTE B</b><span>120 usuarios · 30 conc. · 2 sedes</span></div>
+      <div class="kpi"><b>99,5 %</b><span>Disponibilidad mensual ANS</span></div>
+      <div class="kpi"><b>$46,5M</b><span>Precio Año 1 v1.1 (Tope $70M)</span></div>
+      <div class="kpi"><b>10 SEM</b><span>Ruta crítica · 340 h PERT</span></div>
+    </div>
+    <p class="anim d3" style="font-size:var(--small-size);color:var(--mut);margin:0;">Autor: <code>@SimonAndresVegaSerrato</code> · Fecha: <code>2026-12-05</code> · Usa flechas <code>←</code> <code>→</code> o tecla <code>N</code> para ver qué decir en cada lámina.</p>
+  </div>
+</section>
+
+<!-- SLIDE 2: PROBLEMA Y BENEFICIOS -->
+<section class="slide" data-note="Arrancamos por el problema real del negocio: el gimnasio manejaba registros en hojas sueltas, lo que causaba pérdidas de dinero por membresías vencidas, desorden asignando entrenadores y riesgos legales con datos personales. PowerTrack V1 resuelve eso con semáforo automático, regla de entrenador en tiempo real, seguridad Bcrypt y cumplimiento de Ley 1581.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">1 · CONTEXTO Y NEGOCIO</span> <span>¿QUÉ PROBLEMA RESUELVE POWERTRACK V1?</span></p>
+    <h2 class="anim d1">DEL CONTROL MANUAL A LA OPERACIÓN <em>MULTI-SEDE</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box accent-red">
+        <h3>Dolores Actuales del Negocio</h3>
+        <ul class="bullet-list">
+          <li><b>Fugas de ingresos:</b> socios ingresando con membresías caducadas por falta de control diario.</li>
+          <li><b>Conflictos de entrenador:</b> asignaciones manuales sin validar si el plan es <code>Basic</code> o <code>Pro/Elite</code>.</li>
+          <li><b>Exposición legal:</b> contraseñas sin hash seguro y ausencia de política Ley 1581 de 2012.</li>
+          <li><b>Ceguera gerencial:</b> sin métricas consolidadas entre Sede Principal y Sede Norte.</li>
+        </ul>
+      </div>
+      <div class="box accent-green">
+        <h3>Beneficios Medibles con PowerTrack V1</h3>
+        <ul class="bullet-list">
+          <li><b>Semáforo automático:</b> Verde (&gt;5 días), Amarillo (0–5 días) y Rojo (&lt;0 días) en &lt; 200 ms.</li>
+          <li><b>Invariante RN-02 garantizada:</b> solo <code>Pro</code> y <code>Elite</code> asignan coach; bajar a <code>Basic</code> desasigna por transacción ACID.</li>
+          <li><b>Blindaje jurídico y técnico:</b> Bcrypt (coste &gt;= 10), anti-CSRF, SQL preparado y backups externos.</li>
+          <li><b>Dashboard unificado:</b> socios activos, cupos de coaches e ingresos proyectados en vivo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: QUE REUTILICE VS QUE CONSTRUI NUEVO -->
+<section class="slide" data-note="Esta lámina responde directo a la pregunta transversal de la verificación oral: qué reutilicé de mi trabajo del año y qué construí nuevo. Reutilicé el código PHP real de XAMPP, los 12 requisitos de G1 y los diagramas de G2; y construí nuevo en G3 las fichas medibles, los 5 referentes legales verificados, licencias, comparativo de 6 proveedores, presupuesto con fórmulas, matriz de riesgos y validación v1.1.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">2 · AUTORÍA Y TRAZABILIDAD</span> <span>QUÉ REUTILICÉ DEL AÑO VS. QUÉ CONSTRUÍ EN G3</span></p>
+    <h2 class="anim d1">EVOLUCIÓN PROPIA SOBRE <em>MI REPOSITORIO</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box accent-cyan">
+        <h3>Reutilizado y Ajustado de mi Fork</h3>
+        <ul class="bullet-list">
+          <li><b>Código base:</b> <code>C:\xampp\htdocs\POWERTRACK</code> (PSR-4, <code>AuthGuard</code>, <code>CsrfManager</code>, <code>mysqli</code>).</li>
+          <li><b>G1 (Modelo conceptual):</b> 12 RF, 6 RNF, 10 Casos de Uso, reglas <code>RN-01..RN-06</code> y MER.</li>
+          <li><b>G2 (Diseño):</b> Monolito Modular en 5 capas, patrón Strategy y Singleton, esquema <b>3FN (9 tablas)</b> y vista de despliegue.</li>
+          <li><b>Ajuste G3:</b> adapté el despliegue de 1 servidor local a <b>2 sedes + VPS + Spaces S3</b> y separé la normativa interna de la ley.</li>
+        </ul>
+      </div>
+      <div class="box accent-green">
+        <h3>Construido Desde Cero en Guía 3</h3>
+        <ul class="bullet-list">
+          <li><b>G3-P1:</b> Formato de 14 campos, 4 fichas técnicas medibles, 5 referentes legales con enlaces verificados, 8 licencias + 6 dependencias y hoja PERT (340 h).</li>
+          <li><b>G3-P2:</b> Comparativo ponderado (6 alternativas reales, TCO 36m), presupuesto con 137 fórmulas vivas, EDT 12 tareas + ruta crítica y 6 riesgos.</li>
+          <li><b>Validación:</b> Presentación con MAAN, acta del <code>2026-12-04</code>, matriz TdR/contrato/ANS y versión <b>v1.1</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: MODELO CONCEPTUAL Y DATOS 3FN -->
+<section class="slide" data-note="En G1 y G2-P2 resolvimos el núcleo de negocio y la persistencia. El sistema real en XAMPP nació con una tabla plana llamada registros. Para cumplir ingeniería de software en G2-P2, lo normalizamos a Tercera Forma Normal en 9 tablas sobre MariaDB InnoDB, asegurando integridad referencial y transacciones ACID para la regla RN-02.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">3 · G1 &amp; G2-P2 · DATOS Y REGLAS</span> <span>DEL MODELO CONCEPTUAL A LA BASE NORMALIZADA 3FN</span></p>
+    <h2 class="anim d1">12 REQUISITOS, 6 REGLAS Y <em>9 TABLAS EN 3FN</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box">
+        <h3>Núcleo Funcional y Reglas de Negocio</h3>
+        <ul class="bullet-list">
+          <li><b>Actores:</b> Socio, Entrenador, Administrador y Recepción/Caja.</li>
+          <li><b>5 Módulos:</b> Auth/Seguridad, Socios/Membresías, Entrenadores, Historias (20–1000 chars) y Dashboard Admin.</li>
+          <li><b>RN-01 / RN-03:</b> <code>Day Pass</code> (1d), <code>15 Días</code> (15d), <code>Basic/Pro/Elite</code> (30d/365d).</li>
+          <li><b>RN-02 (Invariante):</b> Downgrade a plan sin coach revoca la asignación automáticamente dentro de una transacción.</li>
+        </ul>
+      </div>
+      <div class="box accent-amber">
+        <h3>Evolución de Datos (0FN → 3FN InnoDB)</h3>
+        <ul class="bullet-list">
+          <li><b>Base legacy:</b> tabla plana <code>registros</code> + <code>entrenadores</code> (riesgo de redundancia y dependencias transitivas).</li>
+          <li><b>Modelo objetivo 3FN (9 tablas):</b> <code>roles</code>, <code>usuarios</code>, <code>socios</code>, <code>telefonos_contacto</code>, <code>planes</code>, <code>membresias</code>, <code>entrenadores</code>, <code>asignaciones_entrenador</code>, <code>historias_transformacion</code>.</li>
+          <li><b>Riesgo R1 cubierto:</b> script de depuración para migrar registros históricos sin duplicados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: ARQUITECTURA 5 CAPAS Y PATRONES -->
+<section class="slide" data-note="En G2-P1 estructuramos el software como un Monolito Modular en 5 capas estrictas sin salto de capas: las vistas nunca ejecutan SQL. Aplicamos dos patrones GoF reales: Strategy para calcular las vigencias polimórficamente según cada tipo de plan, y Singleton en DatabaseConnection para centralizar la conexión mysqli.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">4 · G2-P1 · DISEÑO DE SOFTWARE</span> <span>MONOLITO MODULAR EN 5 CAPAS Y PATRONES GOF</span></p>
+    <h2 class="anim d1">ALTA COHESIÓN Y <em>BAJO ACOPLAMIENTO</em></h2>
+    <div class="grid-3 anim d2">
+      <div class="box accent-cyan">
+        <h3>5 Capas (Sin Salto de Capas)</h3>
+        <ul class="bullet-list">
+          <li><b>1. Presentation:</b> vistas PHP/HTML5 puras.</li>
+          <li><b>2. Controllers:</b> CSRF, AuthGuard y request.</li>
+          <li><b>3. Application:</b> casos de uso atómicos.</li>
+          <li><b>4. Domain:</b> entidades y reglas <code>RN-01..06</code>.</li>
+          <li><b>5. Infrastructure:</b> repositorios <code>mysqli</code>.</li>
+        </ul>
+      </div>
+      <div class="box accent-green">
+        <h3>Patrones de Diseño Aplicados</h3>
+        <ul class="bullet-list">
+          <li><b>Strategy:</b> interfaz <code>IEstrategiaCalculoVigencia</code> con estrategias concretas por plan (polimorfismo sin cadenas <code>if-else</code> rígidas).</li>
+          <li><b>Singleton:</b> <code>DatabaseConnection</code> asegura una sola instancia de enlace a MariaDB por petición HTTP.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Por qué Monolito y no Microservicios</h3>
+        <ul class="bullet-list">
+          <li>Equipo pequeño (1 dev) y 30 usuarios concurrentes.</li>
+          <li>Microservicios añadirían latencia de red, complejidad operativa y mayor costo cloud sin beneficio real para Variante B.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: G3-P1 FICHAS Y REFERENTE LEGAL -->
+<section class="slide" data-note="Pasando a la Guía 3 Producto 1: diseñé un formato propio de 14 campos y diligencié 4 fichas técnicas sin exigir marcas comerciales. En el referente legal separé la normativa interna del proyecto de las leyes vigentes: Ley 1581 y Decreto 1074 distinguiendo transmisión hacia el proveedor de backups de transferencia a terceros; Ley 23 y Decisión 351 para cesión escrita de derechos patrimoniales; WCAG 2.2 / ISO 25010 y Ley 1273.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">5 · G3-P1 (A1–A3) · ESPECIFICACIONES</span> <span>FICHAS MEDIBLES Y NORMATIVIDAD LEGAL VERIFICADA</span></p>
+    <h2 class="anim d1">CERO MARCAS ATADAS Y <em>CUMPLIMIENTO LEGAL</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box">
+        <h3>4 Fichas Técnicas (Formato de 14 Campos, 7 Métricas c/u)</h3>
+        <ul class="bullet-list">
+          <li><b>FT-SW-01:</b> Software PowerTrack V1 (120 usuarios, 30 conc., &lt;= 200 ms, Bcrypt &gt;= 10, WCAG 2.2 AA).</li>
+          <li><b>FT-SW-02:</b> Servicio Cloud VPS + Backup (&gt;= 2 vCPU, &gt;= 4 GB RAM, &gt;= 40 GB SSD, latencia &lt;= 90 ms, SLA &gt;= 99,5 %).</li>
+          <li><b>FT-HW-01:</b> 2 Terminales Compactas (&gt;= 4 núcleos, 16 GB RAM, 512 GB NVMe, GbE, 12m garantía).</li>
+          <li><b>FT-HW-02:</b> 2 Kits UPS &gt;= 650 VA (360 W, &gt;= 12 min) + Lector óptico USB 1D/2D HID.</li>
+        </ul>
+      </div>
+      <div class="box accent-amber">
+        <h3>5 Referentes Legales y Técnicos (Verificados 2026-12-05)</h3>
+        <ul class="bullet-list">
+          <li><b>Ley 1581/2012 + Decreto 1074/2015:</b> consentimiento expreso; backups en nube = <i>transmisión</i> (encargado), prohibida <i>transferencia</i> comercial sin permiso.</li>
+          <li><b>Ley 23/1982 (art. 20) y Decisión Andina 351/1993:</b> software protegido como obra; cesión patrimonial por escrito; derechos morales inalienables.</li>
+          <li><b>WCAG 2.2 + ISO/IEC 25010:</b> calidad medible y contraste AA.</li>
+          <li><b>Ley 1273/2009:</b> protección penal contra acceso abusivo (RBAC, CSRF, SSH llave).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: G3-P1 LICENCIAS Y CAPACIDAD -->
+<section class="slide" data-note="En A4 inventarié 8 componentes y 6 dependencias reales del código en PHP. Dato clave para defender en la oral: MariaDB usa licencia GPLv2 que es copyleft fuerte, pero no contagia nuestro código propietario PHP porque corre como demonio separado comunicado por red TCP/IP en el puerto 3306 usando mysqlnd que es PHP License 3.01. En A5 calculamos capacidad para Variante B: ~145 GB/mes de tráfico y 27,2 GB acumulados a 36 meses.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">6 · G3-P1 (A4–A5) · LICENCIAS Y CAPACIDAD</span> <span>LICENCIA PROPIETARIA LIMPIA Y CÁLCULO VARIANTE B</span></p>
+    <h2 class="anim d1">SIN CONTAGIO COPYLEFT Y <em>DIMENSIONADO EXACTO</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box accent-cyan">
+        <h3>Dimensionamiento e Inventario Real (8 + 6)</h3>
+        <ul class="bullet-list">
+          <li><b>Decisión propia:</b> Licencia Propietaria para <i>IronForge Gym</i> con cesión patrimonial escrita (se descarta GPL/MIT pública).</li>
+          <li><b>Dependencias verificadas:</b> PHP 8.2+ y <code>mysqli/mysqlnd</code> (PHP License 3.01), Bcrypt (BSD/PD), fuentes Bebas Neue / Barlow (SIL OFL-1.1).</li>
+          <li><b>Control MariaDB GPLv2:</b> proceso separado vía TCP <code>127.0.0.1:3306</code> → <b>cero contaminación copyleft</b>.</li>
+          <li><b>Comercial:</b> 2 licencias nominales ofimática (1 por sede) + VPS + dominio <code>.com</code>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Capacidad Estimada (Variante B)</h3>
+        <table class="tbl">
+          <thead><tr><th>Parámetro</th><th class="num">Valor / Supuesto</th></tr></thead>
+          <tbody>
+            <tr><td>Usuarios totales / pico</td><td class="num">120 / 30 concurrentes (9–15 req/s)</td></tr>
+            <tr><td>Almacenamiento 36 meses</td><td class="num">27,2 GB (&lt; 80 GB SSD + 250 GB Spaces)</td></tr>
+            <tr><td>Ancho de banda mensual</td><td class="num">~145 GB/mes (&lt; 4 % de 4 TB VPS)</td></tr>
+            <tr><td>Disponibilidad objetivo</td><td class="num">99,5 % (máx. 219 min caída/mes)</td></tr>
+            <tr><td>Latencia P95</td><td class="num">&lt;= 200 ms op. · &lt;= 1.000 ms dash (v1.1)</td></tr>
+            <tr><td>RPO / RTO</td><td class="num">RPO &lt;= 6 h (v1.1) · RTO &lt;= 4 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: ARQUITECTURA CLOUD Y COMPARATIVO PROVEEDORES -->
+<section class="slide" data-note="En G3-P2 comparamos 3 proveedores reales de nube y 3 de equipos en Colombia contra exactamente las mismas fichas. En nube ganó DigitalOcean con 4.75/5 frente a Linode y Hetzner (descartamos Hetzner por latencia europea de ~175 ms). En equipos ganó Lenovo nuevo con TCO a 36 meses de $5.080.000; los reacondicionados parecían más baratos al inicio pero con solo 3 meses de garantía y fallas su TCO a 3 años sube a $5.420.000.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">7 · G3-P2 (B1 &amp; B3) · PROVEEDORES Y DESPLIEGUE</span> <span>TOPOLOGÍA 4 NODOS Y COMPARATIVO TCO A 36 MESES</span></p>
+    <h2 class="anim d1">SELECCIÓN OBJETIVA POR <em>TCO Y LATENCIA</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box accent-green">
+        <h3>Cat 1: Cloud VPS + Spaces (36m)</h3>
+        <table class="tbl">
+          <thead><tr><th>Proveedor</th><th class="num">Pond.</th><th class="num">TCO 36m</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td>DigitalOcean (2vCPU/4GB+Spaces)</td><td class="num">4,75</td><td class="num">$5.267.200</td></tr>
+            <tr><td>Linode / Akamai (Mejor desc.)</td><td class="num">4,20</td><td class="num">$5.296.000</td></tr>
+            <tr><td>Hetzner CX23 (Latencia EU ~175ms)</td><td class="num">3,45</td><td class="num">$2.099.200</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:var(--small-size);color:var(--mut);margin:8px 0 0;">Gana <b>DigitalOcean</b>: US-East (~70 ms RTT), 99,99 % SLA y S3 Spaces nativo.</p>
+      </div>
+      <div class="box accent-cyan">
+        <h3>Cat 2: 2 Mini PCs Recepción (36m)</h3>
+        <table class="tbl">
+          <thead><tr><th>Alternativa</th><th class="num">Pond.</th><th class="num">TCO 36m</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td>Lenovo ThinkCentre Nuevo (12m gar.)</td><td class="num">5,00</td><td class="num">$5.080.000</td></tr>
+            <tr><td>Reacondicionado Grado A (Mejor desc.)</td><td class="num">3,15</td><td class="num">$5.420.000</td></tr>
+            <tr><td>MSI Cubi / ASUS NUC Nuevo</td><td class="num">3,80</td><td class="num">$5.580.000</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:var(--small-size);color:var(--mut);margin:8px 0 0;">Reacondicionado cuesta $340k más a 3 años por mantenimiento y baja garantía.</p>
+      </div>
+    </div>
+    <div class="box anim d3" style="padding:8px 14px;">
+      <div class="flow">
+        <span class="step">Nodo 1: 2 Mini PC + UPS + QR</span><span class="arr">→ HTTPS 443 →</span>
+        <span class="step crit">Nodo 2: Apache/PHP 5 Capas (VPS)</span><span class="arr">→ 127.0.0.1:3306 →</span>
+        <span class="step">Nodo 3: MariaDB 3FN</span><span class="arr">→ S3 TLS →</span>
+        <span class="step">Nodo 4: Spaces Backup 250GB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: PRESUPUESTO Y FORMULAS -->
+<section class="slide" data-note="Aquí están todas las cifras clave del presupuesto en Excel con fórmulas vivas. El desarrollo toma 340 horas PERT ($15.820.000). Sumando licencias, hardware de las 2 sedes, nube, costos indirectos y soporte da un subtotal base de $29.598.400. La contingencia NO es inventada: es la suma exacta de los valores esperados de los 5 riesgos cubiertos ($2.540.000 = 8,58%). Luego aplicamos margen sobre el precio del 15% dividiendo por (1 - 0,15) y el IVA 19% al final: total Año 1 v1.0 $44.993.760, muy por debajo del tope de $70 millones.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">8 · G3-P1 A6 &amp; G3-P2 B2 · FINANZAS</span> <span>PRESUPUESTO CON FÓRMULAS VIVAS Y TOPE VARIANTE B</span></p>
+    <h2 class="anim d1">PRECIO AÑO 1: <em>$44.993.760</em> (V1.0) → <em>$46.505.760</em> (V1.1)</h2>
+    <div class="grid-2 anim d2">
+      <div class="box">
+        <table class="tbl">
+          <thead><tr><th>Categoría (SW + HW Separados)</th><th class="num">Año 1 v1.0</th><th class="num">36 Meses</th></tr></thead>
+          <tbody>
+            <tr><td>1. Talento humano (340 h PERT · Directo/Único)</td><td class="num">$15.820.000</td><td class="num">$15.820.000</td></tr>
+            <tr><td>2. Licencias (Dominio + Ofimática 2 sedes)</td><td class="num">$636.000</td><td class="num">$1.908.000</td></tr>
+            <tr><td>3. Hardware (2 Mini PC + 2 UPS + 2 Lectores)</td><td class="num">$4.640.000</td><td class="num">$4.640.000</td></tr>
+            <tr><td>4. Nube y Op. (Setup + VPS + 20% Indir. sedes)</td><td class="num">$3.462.400</td><td class="num">$9.587.200</td></tr>
+            <tr><td>5. Capacitación + Soporte técnico 12m/36m</td><td class="num">$5.040.000</td><td class="num">$14.160.000</td></tr>
+            <tr class="hi"><td>Subtotal Base (Cat. 1 a 5)</td><td class="num">$29.598.400</td><td class="num">$46.115.200</td></tr>
+            <tr><td>6. Contingencia (Riesgos R1–R5 = 8,58 %)</td><td class="num">$2.540.000</td><td class="num">$2.540.000</td></tr>
+            <tr><td>Precio Venta s/IVA · Margen 15 % = <code>Costo/0,85</code></td><td class="num">$37.809.882</td><td class="num">$57.241.411</td></tr>
+            <tr><td>IVA (19 % al final según Anexo D)</td><td class="num">$7.183.878</td><td class="num">$10.875.869</td></tr>
+            <tr class="hi"><td>TOTAL CLIENTE CON IVA (v1.0)</td><td class="num">$44.993.760</td><td class="num">$68.117.280</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box accent-green">
+        <h3>Reglas de Oro de Cálculo (Anexo D)</h3>
+        <ul class="bullet-list">
+          <li><b>Contingencia ligada a riesgos:</b> suma exacta de Prob. × Impacto de R1 a R5 (<code>8,58 %</code> dentro del 5 %–15 %).</li>
+          <li><b>Margen vs. Recargo:</b> usamos <b>margen sobre el precio</b> <code>= Costo / (1 - 0,15)</code> (no recargo).</li>
+          <li><b>Trazabilidad a nodos:</b> cada rubro enlaza a Nodo 1, 2, 3, Spaces o exclusión justificada.</li>
+          <li><b>Tope Variante B ($70M):</b> incluso tras ajustes v1.1 (<code>$46.505.760</code>), queda <b>$23.494.240 libre</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: CRONOGRAMA EDT Y RIESGOS -->
+<section class="slide" data-note="El cronograma tiene 12 tareas EDT con holguras calculadas. La ruta crítica dura exactamente 10 semanas pasando por análisis, arquitectura 3FN, módulos 1, 2, 3 y 5, pruebas integrales y despliegue. La compra de equipos y el montaje del VPS tienen 4 semanas de holgura, lo que evita frenar el proyecto. La matriz tiene 6 riesgos cuantificados y los 5 cubiertos suman exactamente $2.540.000.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">9 · G3-P2 B3 · EJECUCIÓN Y RIESGOS</span> <span>EDT DE 12 TAREAS, RUTA CRÍTICA Y MATRIZ DE RIESGOS</span></p>
+    <h2 class="anim d1">10 SEMANAS DE EJECUCIÓN CON <em>RIESGOS CUBIERTOS</em></h2>
+    <div class="grid-2 anim d2">
+      <div class="box">
+        <h3>Ruta Crítica Única (10 Semanas)</h3>
+        <div class="flow" style="margin-bottom:8px;">
+          <span class="step crit">T1 Análisis (1s)</span><span class="arr">→</span>
+          <span class="step crit">T2 Arq/3FN (1s)</span><span class="arr">→</span>
+          <span class="step crit">T5 Auth (1s)</span><span class="arr">→</span>
+          <span class="step crit">T6 Socios (2s)</span><span class="arr">→</span>
+          <span class="step crit">T7 Coach (1s)</span><span class="arr">→</span>
+          <span class="step crit">T9 Dash (1s)</span><span class="arr">→</span>
+          <span class="step crit">T11 QA/UAT (2s)</span><span class="arr">→</span>
+          <span class="step crit">T12 Prod (1s)</span>
+        </div>
+        <ul class="bullet-list">
+          <li><b>Tareas con holgura:</b> T3 VPS (<code>4s</code>), T4 Hardware sedes (<code>4s</code>), T8 Historias (<code>2s</code>), T10 UI Dark (<code>1s</code>).</li>
+          <li><b>5 Hitos:</b> H1 Arq (S2), H2 Infra (S3), H3 Módulos (S7), H4 UAT (S9), H5 Go-Live (S10).</li>
+        </ul>
+      </div>
+      <div class="box accent-amber">
+        <h3>6 Riesgos Cuantificados (Anexo B)</h3>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Riesgo</th><th class="num">P × I</th><th class="num">Reserva</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Migración 0FN → 3FN (9 tablas)</td><td class="num">25% × $2,4M</td><td class="num">$600.000</td></tr>
+            <tr><td>R2</td><td>Caída VPS / red hora pico</td><td class="num">15% × $3,0M</td><td class="num">$450.000</td></tr>
+            <tr><td>R3</td><td>Cambios de tarifas en ejecución</td><td class="num">30% × $2,5M</td><td class="num">$750.000</td></tr>
+            <tr><td>R4</td><td>Vulnerabilidad XSS/CSRF en QA</td><td class="num">20% × $2,2M</td><td class="num">$440.000</td></tr>
+            <tr><td>R5</td><td>Demora entrega Mini PC/UPS</td><td class="num">20% × $1,5M</td><td class="num">$300.000</td></tr>
+            <tr><td>R6</td><td>Adopción Sede Norte (mitig. Cat. 5)</td><td class="num">25% × $1,2M</td><td class="num">$0 (mitig.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: NEGOCIACION, ACTA Y V1.1 -->
+<section class="slide" data-note="En la presentación B4 declaramos objetivo, posición ideal, mínima y MAAN. Luego en la reunión de validación del 4 de diciembre (antes de la entrega) procesamos 4 sugerencias: aceptamos bajar el RPO de 24 a 6 horas y bajar la latencia del dashboard a 1.000 ms; negociamos sumar 4 horas de capacitación nocturna sin mover el plazo de 10 semanas; y rechazamos técnicamente incluir Stripe y biometría porque rompería el alcance V1 y subiría $18.5 millones y 6 semanas. Todo quedó propagado en v1.1 y en los ANS.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">10 · G3-P2 (B4–B7) · VALIDACIÓN Y CONTRATO</span> <span>NEGOCIACIÓN, ACTA (2026-12-04) Y VERSIÓN 1.1</span></p>
+    <h2 class="anim d1">ACUERDOS MEDIBLES, <em>RECHAZO FUNDADO</em> Y ANS</h2>
+    <div class="grid-2 anim d2">
+      <div class="box">
+        <h3>4 Sugerencias del Acta (`B5` → Propagado a `B7`)</h3>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Cambio / Solicitud</th><th>Estado</th><th class="num">Costo Base</th></tr></thead>
+          <tbody>
+            <tr><td><b>S1</b></td><td>RPO backups: <code>24 h → 6 h</code></td><td><span class="pill ok">Aceptada</span></td><td class="num">+$640.000</td></tr>
+            <tr><td><b>S2</b></td><td><code>+4 h</code> capacitación turno noche</td><td><span class="pill warn">Negociada</span></td><td class="num">+$220.000</td></tr>
+            <tr><td><b>S3</b></td><td>Dashboard P95: <code>1,5 s → 1,0 s</code></td><td><span class="pill ok">Aceptada</span></td><td class="num">+$220.000</td></tr>
+            <tr><td><b>S4</b></td><td>Pasarela Stripe + Biometría V1</td><td><span class="pill bad">Rechazada</span></td><td class="num">$0 (Fase V2)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:var(--small-size);color:var(--mut);margin:8px 0 0;"><b>MAAN:</b> Si el cliente imponía S4 sin presupuesto/plazo, ofrecer software core sin hardware o pasar a Fase V2 (+$18,5M / +6 sem).</p>
+      </div>
+      <div class="box accent-cyan">
+        <h3>Contrato (14 ítems), TdR (8) y ANS v1.1 (4 Métricas)</h3>
+        <ul class="bullet-list">
+          <li><b>Disponibilidad:</b> &gt;= <code>99,5 %</code> mensual (créditos 10 %–20 % si incumple).</li>
+          <li><b>Respuesta operativa:</b> &lt;= <code>200 ms</code> P95 (login, vigencia, perfil).</li>
+          <li><b>Respuesta dashboard (v1.1):</b> &lt;= <code>1.000 ms</code> P95 con índices compuestos.</li>
+          <li><b>Recuperación (v1.1):</b> <code>RPO &lt;= 6 h</code> y <code>RTO &lt;= 4 h</code> (crédito 25 % si falla).</li>
+          <li><b>Pago v1.1 (`$46.505.760` IVA incl.):</b> 40 % firma / 30 % H3 / 30 % H5.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: CHULETA VERIFICACION ORAL -->
+<section class="slide" data-note="Esta última lámina es tu mapa de bolsillo para responder en menos de 30 segundos cualquiera de las 3 preguntas de verificación oral del instructor sobre Producto 1, Producto 2 y trabajo transversal.">
+  <div class="slide-content">
+    <p class="kicker anim"><span class="tag">11 · VERIFICACIÓN ORAL (3 MINUTOS)</span> <span>RESPUESTAS RÁPIDAS ANTE EL INSTRUCTOR</span></p>
+    <h2 class="anim d1">TU GUÍA PARA DEFENDER <em>CUALQUIER CIFRA O DECISIÓN</em></h2>
+    <div class="grid-3 anim d2">
+      <div class="box accent-green">
+        <h3>Pregunta de Producto 1</h3>
+        <ul class="bullet-list">
+          <li><b>Esfuerzo:</b> 10 módulos PERT = <code>340 h</code> = <code>$15.820.000</code>.</li>
+          <li><b>Ley 1581 vs Interna:</b> Ley 1581/Dec. 1074 es legal obligatoria (transmisión a Spaces vs transferencia); <code>RN-02</code> es regla interna del gym.</li>
+          <li><b>GPLv2 MariaDB:</b> no contagia PHP porque va por TCP <code>3306</code> con <code>mysqlnd</code>.</li>
+        </ul>
+      </div>
+      <div class="box accent-cyan">
+        <h3>Pregunta de Producto 2</h3>
+        <ul class="bullet-list">
+          <li><b>Por qué Lenovo y no usado:</b> menor TCO a 36m (<code>$5,08M vs $5,42M</code>) y 12m garantía.</li>
+          <li><b>Contingencia:</b> suma R1–R5 = <code>$2.540.000</code> (<code>8,58 %</code>).</li>
+          <li><b>Margen:</b> <code>Costo/(1-0,15)</code>, luego IVA <code>19 %</code> al final → <code>$46,5M</code> v1.1.</li>
+        </ul>
+      </div>
+      <div class="box accent-amber">
+        <h3>Pregunta Transversal</h3>
+        <ul class="bullet-list">
+          <li><b>Qué reutilicé:</b> código PHP 5 capas de XAMPP, 12 RF/6 RNF de G1 y arquitectura/3FN de G2.</li>
+          <li><b>Qué cambié:</b> adapté de 1 servidor local a 2 sedes + DigitalOcean + Spaces, y ajusté RPO <code>6 h</code> / dashboard <code>1 s</code> tras el acta del 4-dic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const dotsWrap = document.getElementById('dots');
+const counter = document.getElementById('counter');
+const prog = document.getElementById('prog');
+const notesBox = document.getElementById('notesBox');
+const notesText = document.getElementById('notesText');
+let current = 0;
+
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Ir a diapositiva ' + (i + 1));
+  b.onclick = () => go(i);
+  dotsWrap.appendChild(b);
+});
+
+const dots = [...dotsWrap.querySelectorAll('button')];
+
+function updateUI(idx) {
+  current = idx;
+  counter.textContent = (idx + 1) + ' / ' + slides.length;
+  prog.style.width = (((idx + 1) / slides.length) * 100) + '%';
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  notesText.textContent = slides[idx].dataset.note || '';
+}
+
+function go(idx) {
+  const target = Math.max(0, Math.min(slides.length - 1, idx));
+  slides[target].scrollIntoView({ behavior: 'smooth' });
+  updateUI(target);
+}
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      const idx = slides.indexOf(e.target);
+      if (idx !== -1) updateUI(idx);
+    }
+  });
+}, { threshold: 0.55 });
+
+slides.forEach(s => obs.observe(s));
+slides[0].classList.add('visible');
+updateUI(0);
+
+document.getElementById('prevBtn').onclick = () => go(current - 1);
+document.getElementById('nextBtn').onclick = () => go(current + 1);
+document.getElementById('notesBtn').onclick = () => notesBox.classList.toggle('open');
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault(); go(current + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault(); go(current - 1);
+  } else if (e.key.toLowerCase() === 'n') {
+    notesBox.classList.toggle('open');
+  }
+});
+</script>
+</body>
+</html>
