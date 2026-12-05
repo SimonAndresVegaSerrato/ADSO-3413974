@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" width="1240" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="620" fill="#ffffff"/>
+  <text x="620" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#17201a">PowerTrack V1 — Arquitectura y Despliegue Cloud Multi-Sede (Variante B: 2 Sedes, 30 Concurrentes, 99,5 %)</text>
+
+  <!-- NODO 1: CLIENTE -->
+  <rect x="40" y="80" width="320" height="420" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="200" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">«device» Nodo 1: Terminales de Sedes y Usuarios</text>
+  <text x="200" y="124" text-anchor="middle" font-size="11" fill="#0369a1">(Sede Principal + Sede Norte · 120 usuarios / 30 conc.)</text>
+
+  <rect x="62" y="145" width="276" height="72" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="200" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">«hardware» Estaciones y Protección en Sedes</text>
+  <text x="200" y="186" text-anchor="middle" font-size="10.5" fill="#334155">2 Mini PC Lenovo + 2 UPS 650 VA + 2 Lectores QR USB</text>
+  <text x="200" y="203" text-anchor="middle" font-size="10" fill="#475569">(Fichas FT-HW-01 y FT-HW-02)</text>
+
+  <rect x="62" y="235" width="276" height="240" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="200" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">«execution environment» Navegador Web + Ofimática</text>
+  <rect x="78" y="275" width="244" height="52" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="200" y="305" text-anchor="middle" font-size="11" fill="#1e293b">Vistas HTML5 Responsivas (WCAG 2.2 AA)</text>
+  <rect x="78" y="339" width="244" height="52" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="200" y="369" text-anchor="middle" font-size="11" fill="#1e293b">Estilos CSS3 Dark Theme + Fuentes OFL-1.1</text>
+  <rect x="78" y="403" width="244" height="52" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="200" y="433" text-anchor="middle" font-size="11" fill="#1e293b">JavaScript Vanilla (Fetch API / nav_usuario.js)</text>
+
+  <!-- CONTENEDOR VPS DIGITALOCEAN -->
+  <rect x="460" y="65" width="740" height="455" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="830" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">«cloud host» VPS DigitalOcean (2 vCPU · 4 GB RAM · 80 GB SSD · UFW Firewall)</text>
+
+  <!-- NODO 2: APP SERVER -->
+  <rect x="485" y="110" width="335" height="390" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="652" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">«execution environment» Nodo 2: App Server</text>
+  <text x="652" y="153" text-anchor="middle" font-size="11" fill="#0f766e">Apache 2.4 (mod_ssl) + PHP 8.2+ Opcache</text>
+
+  <rect x="505" y="170" width="295" height="310" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="652" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Monolito Modular PowerTrack V1 (5 Capas PSR-4)</text>
+  <rect x="520" y="208" width="265" height="55" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="652" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">1. Presentation (Views) + 2. Controllers HTTP</text>
+  <text x="652" y="250" text-anchor="middle" font-size="10" fill="#475569">Endpoints php/*.php y vistas desacopladas</text>
+  <rect x="520" y="275" width="265" height="55" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="652" y="299" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">Core Seguridad: AuthGuard, CsrfManager</text>
+  <text x="652" y="317" text-anchor="middle" font-size="10" fill="#475569">RBAC, Tokens CSRF y Hash Bcrypt (cost >= 10)</text>
+  <rect x="520" y="342" width="265" height="58" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="652" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">3. Application UseCases + 4. Domain</text>
+  <text x="652" y="384" text-anchor="middle" font-size="10" fill="#475569">Reglas puras de negocio (RN-01 a RN-06)</text>
+  <rect x="520" y="412" width="265" height="54" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="652" y="436" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">5. Infrastructure Repositories</text>
+  <text x="652" y="453" text-anchor="middle" font-size="10" fill="#475569">mysqli / mysqlnd con DatabaseConnection Singleton</text>
+
+  <!-- NODO 3: DB SERVER -->
+  <rect x="905" y="110" width="275" height="240" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1042" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">«execution environment» Nodo 3: BD</text>
+  <text x="1042" y="153" text-anchor="middle" font-size="11" fill="#92400e">MariaDB 10.4+ (Motor InnoDB ACID)</text>
+
+  <rect x="925" y="172" width="235" height="80" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1042" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">«database» ironforge_gym</text>
+  <text x="1042" y="222" text-anchor="middle" font-size="10" fill="#475569">9 tablas en 3FN + Índices compuestos</text>
+  <text x="1042" y="238" text-anchor="middle" font-size="10" fill="#475569">(bind-address = 127.0.0.1)</text>
+
+  <rect x="925" y="268" width="235" height="64" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1042" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">«artifact» Cron mysqldump cifrado</text>
+  <text x="1042" y="314" text-anchor="middle" font-size="10" fill="#475569">RPO 24h (v1.0) -> 6h (v1.1)</text>
+
+  <!-- NODO 4: SPACES -->
+  <rect x="905" y="405" width="275" height="95" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1042" y="432" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">«cloud storage» DigitalOcean Spaces S3</text>
+  <text x="1042" y="454" text-anchor="middle" font-size="10.5" fill="#5b21b6">250 GB Respaldos Externos Cifrados</text>
+  <text x="1042" y="474" text-anchor="middle" font-size="10" fill="#6d28d9">Garantía RPO y RTO &lt;= 4 h</text>
+
+  <!-- CONEXIONES -->
+  <defs>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0284c7"/></marker>
+    <marker id="arrAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="arrPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <line x1="360" y1="290" x2="480" y2="290" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="412" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">HTTPS (TLS 1.3)</text>
+  <text x="412" y="280" text-anchor="middle" font-size="9.5" fill="#0369a1">Puerto TCP 443</text>
+
+  <line x1="820" y1="230" x2="900" y2="230" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+  <text x="862" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Loopback</text>
+  <text x="862" y="218" text-anchor="middle" font-size="9.5" fill="#92400e">127.0.0.1:3306</text>
+
+  <line x1="1042" y1="350" x2="1042" y2="399" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrPurple)"/>
+  <text x="1118" y="380" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">S3 API TLS 443</text>
+
+  <!-- LEYENDA -->
+  <rect x="40" y="542" width="1160" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="620" y="564" text-anchor="middle" font-size="10.5" fill="#334155">Trazabilidad directa con Presupuesto B2: Nodo 1 (Mini PCs, UPS, Lectores, Ofimática) · Nodos 2 y 3 + Spaces (Desarrollo 340h, Setup, Dominio, VPS DigitalOcean)</text>
+  <text x="620" y="582" text-anchor="middle" font-size="10" fill="#475569">Seguridad: Let's Encrypt TLS 1.3 en tránsito · Puerto 3306 sin exposición pública · SSH solo con llave criptográfica · Backup cifrado externo.</text>
+</svg>

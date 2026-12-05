@@ -1,0 +1,92 @@
+<mxfile host="Electron" modified="2026-12-05T02:12:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="arquitectura_despliegue_g3_v1" name="Arquitectura y Despliegue PowerTrack V1 (Variante B)">
+    <mxGraphModel dx="1260" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="PowerTrack V1 — Arquitectura y Despliegue Cloud Multi-Sede (Variante B: 2 Sedes, 30 Concurrentes, 99,5%)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#17201a;" vertex="1" parent="1">
+          <mxGeometry x="80" y="20" width="1080" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- NODO 1: CLIENTE (2 SEDES) -->
+        <mxCell id="nodo_cliente" value="«device»&#xa;Nodo 1: Terminales de Sedes y Usuarios&#xa;(Sede Principal + Sede Norte · 120 usuarios / 30 conc.)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#e0f2fe;strokeColor=#0284c7;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="320" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="hw_sedes" value="«hardware»&#xa;2 Mini PC Lenovo + 2 UPS 650VA + 2 Lectores QR USB&#xa;(FT-HW-01 / FT-HW-02)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="165" width="270" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="env_nav" value="«execution environment»&#xa;Navegador Web Moderno + Suite Ofimática" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#0284c7;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="250" width="270" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_html" value="«artifact» Vistas HTML5 + WCAG 2.2 AA" style="shape=module;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_nav">
+          <mxGeometry y="28" width="270" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_css" value="«artifact» CSS3 Dark Theme + Fuentes OFL-1.1" style="shape=module;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_nav">
+          <mxGeometry y="82" width="270" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_js" value="«artifact» JavaScript Vanilla (Fetch / nav_usuario.js)" style="shape=module;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="env_nav">
+          <mxGeometry y="136" width="270" height="54" as="geometry"/>
+        </mxCell>
+
+        <!-- NODO 2 y 3: VPS DIGITALOCEAN -->
+        <mxCell id="nodo_vps" value="«cloud host»&#xa;VPS DigitalOcean (2 vCPU, 4 GB RAM, 80 GB SSD, UFW)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;fontStyle=1;fontSize=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="75" width="740" height="440" as="geometry"/>
+        </mxCell>
+
+        <!-- NODO 2: APP SERVER -->
+        <mxCell id="nodo_app" value="«execution environment»&#xa;Nodo 2: Apache 2.4 (mod_ssl) + PHP 8.2+ Opcache" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#ccfbf1;strokeColor=#0d9488;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="485" y="125" width="330" height="355" as="geometry"/>
+        </mxCell>
+        <mxCell id="app_layers" value="Monolito Modular PowerTrack V1 (5 Capas PSR-4)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#0d9488;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="505" y="195" width="290" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_pres" value="1. Presentation (Views) + 2. Controllers HTTP" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="app_layers">
+          <mxGeometry y="26" width="290" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_core" value="Core Seguridad: AuthGuard (RBAC), CsrfManager, Bcrypt" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="app_layers">
+          <mxGeometry y="81" width="290" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_app" value="3. Application UseCases + 4. Domain (RN-01 a RN-06)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="app_layers">
+          <mxGeometry y="136" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_inf" value="5. Infrastructure Repositories (mysqli/mysqlnd Singleton)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;" vertex="1" parent="app_layers">
+          <mxGeometry y="194" width="290" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- NODO 3: BASE DE DATOS -->
+        <mxCell id="nodo_db" value="«execution environment»&#xa;Nodo 3: MariaDB 10.4+ (InnoDB ACID)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#fef3c7;strokeColor=#d97706;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="125" width="275" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_schema" value="«database»&#xa;ironforge_gym (9 tablas 3FN + índices)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#d97706;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="195" width="215" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_cron" value="«artifact» Cron mysqldump cifrado&#xa;(RPO 24h v1.0 -> 6h v1.1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="290" width="215" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- NODO 4: BACKUP SPACES -->
+        <mxCell id="nodo_spaces" value="«cloud storage»&#xa;DigitalOcean Spaces S3 (250 GB)&#xa;Respaldos cifrados externos (RPO / RTO)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ede9fe;strokeColor=#7c3aed;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="900" y="405" width="275" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- PROTOCOLOS / CONEXIONES -->
+        <mxCell id="e_https" value="HTTPS (TLS 1.3) · TCP 443&#xa;[Let's Encrypt · Cifrado E2E]" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#0284c7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nodo_cliente" target="nodo_app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_mysql" value="TCP/IP Loopback&#xa;127.0.0.1:3306&#xa;[Cerrado al exterior]" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#d97706;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" edge="1" parent="1" source="nodo_app" target="nodo_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_backup" value="HTTPS S3 API (TLS) · Port 443" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#7c3aed;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nodo_db" target="nodo_spaces">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- LEYENDA -->
+        <mxCell id="legend" value="Trazabilidad Presupuesto (B2): Nodo 1 = Mini PCs + UPS + Lectores + Ofimática ($5.216.000 Año 1) | Nodos 2 y 3 + Spaces = Desarrollo + Setup + Dominio + VPS ($17.902.400 Año 1) | Transversal = Soporte, Capacitación, Indirectos y Contingencia." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=10;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="545" width="1160" height="45" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
